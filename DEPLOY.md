@@ -1,6 +1,6 @@
 # DEPLOY — setup and run (Windows 10, low-spec laptop)
 
-**Version:** 1.0.4 (see [VERSION.md](VERSION.md)).
+**Version:** 1.0.5 (see [VERSION.md](VERSION.md)).
 
 ## Prereqs (current machine state, 2026-11-26)
 
@@ -16,8 +16,9 @@
   elevation (UAC) and ~10 GB+ free disk. Plan: Unity Hub (MSIX, per-user) then
   Unity 6000.6.x editor via Hub/Winget. This project's scenes were authored in
   Unity 6000.6.7f1 (see `ProjectSettings/ProjectVersion.txt`).
-- Godot 4.3 stable optional: `tools/godot/` (gitignored), set
-  `$env:GODOT_PATH="$pwd/tools/godot/Godot_v4.3-stable_win64_console.exe"`.
+- Godot 4.3 stable: **installed** at `tools/godot/` (gitignored). `GODOT_PATH` is set
+  to `tools\godot\Godot_v4.3-stable_win64_console.exe`. Verified:
+  `Godot_v4.3-stable_win64_console.exe --headless --path godot-test` exits 0.
 - Unreal Engine: NOT installed (needs 80GB+; research via MCP only).
 
 ## Install
@@ -48,7 +49,7 @@ Re-run after any submodule pull; rebuild TS (`npm run build`) in the
 - **Unity testbed:** open `unity-test/` in Hub, bridge auto-registers on `:7890`.
   Round-trip proof:
   `node scripts/mcp-call.js . node mcp-servers/unity/AnkleBreaker.unity-mcp-server/src/index.js -- tools/call '{"name":"unity_list_instances","arguments":{}}'`
-- **Godot probe:** `node scripts/mcp-session.js node mcp-servers/godot/Coding-Solo.godot-mcp/build/index.js -- godot-test`
+- **Godot probe:** `node scripts/mcp-session.js node mcp-servers/godot/Coding-Solo.godot-mcp/build/index.js -- godot-test` (MCP bridge resolves `GODOT_PATH`; `get_godot_version` returns `4.3.stable`).
 - **Health runner:** `python scripts/run_checks.py` (exits 0 = all green).
 - **Dashboard (static, no server):** open [dashboard.html](dashboard.html) in a browser.
 

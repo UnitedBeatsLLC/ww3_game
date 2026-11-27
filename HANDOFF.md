@@ -1,4 +1,4 @@
-# HANDOFF — session 2026-11-26 (v1.0.4)
+# HANDOFF — session 2026-11-26 (v1.0.5)
 
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
@@ -74,6 +74,13 @@ Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
 - Logic review of `PatrolMover` state machine, `SurvivalSystem` meters, and
   `PlayerMove` inputs found no crash-level defects; `currentSensorInterval = 0`
   in Alert/Suspicious intentionally yields per-frame (60Hz) sensing.
+
+## Godot fallback engine (v1.0.5)
+
+- Installed Godot 4.3 stable portable to `tools/godot/` (gitignored) — no admin
+  needed. `GODOT_PATH` (user env) → `tools\godot\Godot_v4.3-stable_win64_console.exe`.
+- Verified: `--headless --path godot-test` prints `WW3_TEST:` lines and exits 0;
+  the Coding-Solo MCP bridge `get_godot_version` returns `4.3.stable`.
 
 ## Next priority (from TODO.md)
 

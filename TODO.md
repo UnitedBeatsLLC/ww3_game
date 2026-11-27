@@ -1,6 +1,7 @@
-# TODO — granular short-term tasks (v1.0.4)
+# TODO — granular short-term tasks (v1.0.5)
 
 ## Verified working (keep green)
+- [x] Godot 4.3 editor installed (portable, `tools/godot/`) + `GODOT_PATH` set + MCP `get_godot_version` verified (v1.0.5)
 - [x] Zero-sqrt corrections: capture/light-cull/siren checks in `SurvivalSystem.cs` + `CheckpointTrigger.cs` (v1.0.4)
 - [x] Repo hygiene: removed 17 near-identical dashboard screenshots (~11 MB) (v1.0.4)
 - [x] One-command admin-free bootstrap `scripts/bootstrap.ps1` (dotnet + submodules + Godot MCP + checks) (v1.0.3)
@@ -110,7 +111,7 @@
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
 - [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
 - [ ] Author the MCP-driven URP activation (AnkleBreaker bridge `package_add` + settings write) to script the above
-- [ ] Godot editor path: `launch_editor` on `godot-test`, author test scene (needs `tools/godot/` editor binary)
+- [x] Godot editor path: installed 4.3 stable + verified `godot-test` scene headless (exit 0); `GODOT_PATH` set (v1.0.5)
 
 ## Hygiene (nondestructive)
 - [ ] Re-run `python scripts/run_checks.py` after any submodule pull (use `python`, not `python3`)

@@ -1,4 +1,4 @@
-# MEMORY — architectural observations (v1.0.4)
+# MEMORY — architectural observations (v1.0.5)
 
 - Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (9 Unity +
   8 Unreal + 7 Godot). Upstreams are source of truth; `.mcp.json` default-on is
@@ -37,3 +37,7 @@
 - Unity Hub 4.0.2 is installed per-user (MSIX). The Unity **editor** is NOT yet
   installed: it needs UAC elevation and ~10 GB+ free disk (machine had ~16 GB
   free). `scripts/install-unity.ps1` codifies the install for an elevated prompt.
+- Godot 4.3 stable is installed portable at `tools/godot/` (gitignored) and
+  `GODOT_PATH` points at `Godot_v4.3-stable_win64_console.exe`. The `godot-test`
+  scene runs headless (exit 0) and the Coding-Solo MCP bridge resolves it via
+  `GODOT_PATH` (`get_godot_version` → `4.3.stable`).

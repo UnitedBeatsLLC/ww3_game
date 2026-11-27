@@ -2,6 +2,15 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.5 — 2026-11-26 — Godot Fallback Engine Installed & Verified
+- **Godot 4.3 stable installed (portable, no admin)**: downloaded `Godot_v4.3-stable_win64.exe.zip` to `tools/godot/` (gitignored) and extracted both the GUI exe and `Godot_v4.3-stable_win64_console.exe`.
+- **`GODOT_PATH` set persistently** to `tools\godot\Godot_v4.3-stable_win64_console.exe` (user env).
+- **Verified end-to-end**:
+  - `Godot_v4.3-stable_win64_console.exe --version` → `4.3.stable.official.77dcf97d8`.
+  - `--headless --path godot-test` runs the test scene and prints the expected `WW3_TEST:` lines, exit 0.
+  - Godot MCP bridge (`Coding-Solo.godot-mcp`) resolves `GODOT_PATH` and `get_godot_version` returns `4.3.stable.official.77dcf97d8`.
+- **Governance sync**: bumped `VERSION.md` to 1.0.5 and synchronized `dashboard.html` + docs.
+
 ## 1.0.4 — 2026-11-26 — Zero-Sqrt Corrections & Repo Hygiene
 - **Zero-square-root corrections (Act 1 Unity scripts, mirrored in `unity-test/` + `unity-project/`)**:
   - `SurvivalSystem.CheckGameOverConditions`: multi-guard capture check now uses `sqrMagnitude <= (1.8f * 1.8f)` instead of `Vector3.Distance`.
