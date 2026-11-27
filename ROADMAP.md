@@ -1,6 +1,6 @@
 # ROADMAP — major structural milestones
 
-**Version:** 1.0.5 (see [VERSION.md](VERSION.md)).
+**Version:** 1.0.6 (see [VERSION.md](VERSION.md)).
 
 ## M1 — Vertical slice: Act 1 Blackout Chongjin (Milestone Completed & Production Verified v1.0.1)
 - 1 street 60x20m, night + fog + searchlight, 2 patrols + 1 checkpoint guard.
@@ -9,6 +9,8 @@
   * Production Milestone 1 Complete (Version 1.0.1).
   * Pure-C# console sim verified in `prototypes/StealthSim` (77/77 tests passing).
   * Scene + patrol/player starter scripts live in `unity-test/` (see [docs/MCP_TESTS.md](docs/MCP_TESTS.md)).
+  * Act 1 scene bug fix (v1.0.6): removed a duplicate `PatrolMover` on `Patrol_02`; Player now tagged `Player`.
+  * Remaining scene systems (checkpoint/safehouse triggers, searchlight, shelter, surfaces) are documented in [unity-project/SCENE_WIRING.md](unity-project/SCENE_WIRING.md).
   * Multi-guard vision raycast frame-budgeting interleaving line-of-sight checks across frames.
   * Zero-square-root distance optimizations across all guard spatial, hearing, and alert checks.
   * Complete state idempotency on quick retry and zero-square-root environmental optimization.

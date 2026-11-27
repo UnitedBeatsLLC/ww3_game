@@ -1,4 +1,4 @@
-# HANDOFF — session 2026-11-26 (v1.0.5)
+# HANDOFF — session 2026-11-26 (v1.0.6)
 
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
@@ -81,6 +81,18 @@ Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
   needed. `GODOT_PATH` (user env) → `tools\godot\Godot_v4.3-stable_win64_console.exe`.
 - Verified: `--headless --path godot-test` prints `WW3_TEST:` lines and exits 0;
   the Coding-Solo MCP bridge `get_godot_version` returns `4.3.stable`.
+
+## Act 1 scene audit (v1.0.6)
+
+- `Act1_Starter.unity` is a starter: Player + 2 patrols + camera/light/ground
+  are wired; the other systems are scripted + StealthSim-tested but not placed
+  in the scene.
+- **Fixed**: `Patrol_02` had a duplicate `PatrolMover` component (stray
+  Patrol_01-waypoint copy). Removed it; also added the `Player` tag and set it
+  on the Player GameObject.
+- **Documented** the remaining wiring in `unity-project/SCENE_WIRING.md`
+  (checkpoint/safehouse triggers, searchlight + lamps, checkpoint guard,
+  shelter, surfaces) with exact script GUIDs + transforms.
 
 ## Next priority (from TODO.md)
 

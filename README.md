@@ -6,7 +6,7 @@ Pillars: stealth over shooting (cone-of-vision, noise, light/shadow, curfew); su
 
 ## Status
 
-**Active pre-production (v1.0.5).** Last significant activity: **2026-11-26** — environment bootstrap (per-user .NET 10 SDK, all 24 MCP submodules initialized, Godot MCP bridge built + Godot 4.3 editor installed/verified), promotion of `unity-project/` to a full Act 1 Unity project, one-command `scripts/bootstrap.ps1`, Unity installer scripts, and zero-sqrt corrections. Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec performance optimization, checkpoint bribery audio, shelter/safehouse distance optimization, and multi-guard raycast interleaving.
+**Active pre-production (v1.0.6).** Last significant activity: **2026-11-26** — environment bootstrap (per-user .NET 10 SDK, all 24 MCP submodules initialized, Godot 4.3 + MCP bridge installed/verified), promotion of `unity-project/` to a full Act 1 Unity project, one-command `scripts/bootstrap.ps1`, Unity installer scripts, zero-sqrt corrections, and an Act 1 scene bug fix + wiring gap guide (`unity-project/SCENE_WIRING.md`). Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec performance optimization, checkpoint bribery audio, shelter/safehouse distance optimization, and multi-guard raycast interleaving.
 
 Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on Intel HD 520 + dual-core). Unreal Engine 5 is research-only (docs + MCP — too heavy for the dev laptop, see `docs/ENGINE_DECISION.md`). Built AI-first with Model Context Protocol (MCP) servers for Unity + Unreal.
 
@@ -14,7 +14,7 @@ Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on
 
 - `docs/` — `ENGINE_DECISION.md` (Unity vs Unreal on this laptop), `GAME_DESIGN.md` (GDD v0.1), `MCP_SETUP.md`, `MCP_TESTS.md`
 - `mcp-servers/` — 24 vendored MCP servers (9 Unity + 8 Unreal + 7 Godot); initialized via `git submodule update --init --recursive`
-- `unity-project/` — **canonical** Unity 6.0 URP project (Act 1 scene + scripts, built-in RP by default; see `unity-project/URP_SETUP.md` to activate URP)
+- `unity-project/` — **canonical** Unity 6.0 URP project (Act 1 scene + scripts, built-in RP by default; see `unity-project/URP_SETUP.md` to activate URP, `unity-project/SCENE_WIRING.md` to finish scene wiring)
 - `unity-test/` — MCP round-trip testbed (Act 1 starter scene + scripts, Unity 6.0.6f1)
 - `prototypes/` — pure C# / console prototypes (no engine needed), including a top-down console stealth sim (patrol cones, noise, light) — **77/77 tests passing**
 - `godot-test/` — engine test project (verified headless with Godot 4.3 in `tools/godot/`, gitignored); `scripts/` — setup scripts

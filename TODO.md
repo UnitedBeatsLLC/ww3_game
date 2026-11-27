@@ -1,6 +1,8 @@
-# TODO — granular short-term tasks (v1.0.5)
+# TODO — granular short-term tasks (v1.0.6)
 
 ## Verified working (keep green)
+- [x] Act 1 scene: removed duplicate `PatrolMover` on `Patrol_02` + added `Player` tag (v1.0.6)
+- [x] `unity-project/SCENE_WIRING.md` — exact wiring guide for the remaining scene systems (v1.0.6)
 - [x] Godot 4.3 editor installed (portable, `tools/godot/`) + `GODOT_PATH` set + MCP `get_godot_version` verified (v1.0.5)
 - [x] Zero-sqrt corrections: capture/light-cull/siren checks in `SurvivalSystem.cs` + `CheckpointTrigger.cs` (v1.0.4)
 - [x] Repo hygiene: removed 17 near-identical dashboard screenshots (~11 MB) (v1.0.4)
@@ -107,6 +109,7 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
+- [ ] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` (checkpoint/safehouse triggers, searchlight + lamps, checkpoint guard, shelter, surfaces)
 - [ ] Install the Unity **editor** (run `scripts\install-unity.ps1` from an elevated PowerShell; needs ~10 GB free)
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
 - [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)

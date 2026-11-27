@@ -1,4 +1,4 @@
-# MEMORY — architectural observations (v1.0.5)
+# MEMORY — architectural observations (v1.0.6)
 
 - Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (9 Unity +
   8 Unreal + 7 Godot). Upstreams are source of truth; `.mcp.json` default-on is
@@ -41,3 +41,8 @@
   `GODOT_PATH` points at `Godot_v4.3-stable_win64_console.exe`. The `godot-test`
   scene runs headless (exit 0) and the Coding-Solo MCP bridge resolves it via
   `GODOT_PATH` (`get_godot_version` → `4.3.stable`).
+- `Act1_Starter.unity` is a starter scene (player + 2 patrols + camera/light/
+  ground). The checkpoint/safehouse/searchlight/shelter/surface systems are
+  scripted + StealthSim-tested but not yet placed in the scene — see
+  `unity-project/SCENE_WIRING.md` for the exact wiring. v1.0.6 removed a
+  duplicate `PatrolMover` on `Patrol_02` and added the `Player` tag.

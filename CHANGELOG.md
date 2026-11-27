@@ -2,6 +2,12 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.6 — 2026-11-26 — Act 1 Scene Bug Fix & Wiring Gap Documentation
+- **Fixed duplicate `PatrolMover` on `Patrol_02`** in `Act1_Starter.unity` (both `unity-test/` and `unity-project/`): the guard had two `PatrolMover` components — one with Patrol_01's waypoints and one with the correct Patrol_02 waypoints. Removed the stray duplicate so `FindObjectsByType<PatrolMover>` sees exactly two patrol guards.
+- **Player tag**: added the `Player` tag to `TagManager.asset` and set the Player GameObject's tag from `Untagged` → `Player`, so `GameObject.FindWithTag("Player")` resolves directly instead of relying on the fallback.
+- **`unity-project/SCENE_WIRING.md` (new)**: exact, deterministic guide + script GUID table to finish the vertical slice scene — attach `CheckpointTrigger`/`SafehouseTrigger` to the existing checkpoint/safehouse boxes, add `LightExposureZone` searchlight + streetlamps, a checkpoint `PatrolMover`, `ShelterZone`, and `SurfaceZone` instances.
+- **Governance sync**: bumped `VERSION.md` to 1.0.6 and synchronized `dashboard.html` + docs.
+
 ## 1.0.5 — 2026-11-26 — Godot Fallback Engine Installed & Verified
 - **Godot 4.3 stable installed (portable, no admin)**: downloaded `Godot_v4.3-stable_win64.exe.zip` to `tools/godot/` (gitignored) and extracted both the GUI exe and `Godot_v4.3-stable_win64_console.exe`.
 - **`GODOT_PATH` set persistently** to `tools\godot\Godot_v4.3-stable_win64_console.exe` (user env).
