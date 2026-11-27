@@ -24,9 +24,11 @@ Note: 17 near-identical dashboard screenshots (`dashboard_v085.png`–`dashboard
 
 ## Quickstart (Windows 10, low-spec)
 
+**One command:** `powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1` installs the .NET SDK (per-user), initializes submodules, builds the Godot MCP bridge, and runs the full health check. Then:
+
 1. **.NET SDK 10** — installed per-user at `~/.dotnet` (see `DEPLOY.md`). Verify: `dotnet --version`.
 2. **Submodules** — `git submodule update --init --recursive --depth 1` (already initialized).
-3. Install Unity Hub, then **Unity 6000.6.7f1** (or newer 6000.6.x — see `DEPLOY.md`). Open `unity-project/` in the Hub. Set Quality to Very Low. Activate URP via `unity-project/URP_SETUP.md`.
+3. Install Unity Hub, then **Unity 6000.6.7f1** (or newer 6000.6.x — see `DEPLOY.md` and `scripts\install-unity.ps1`). Open `unity-project/` in the Hub. Set Quality to Very Low. Activate URP via `unity-project/URP_SETUP.md`.
 4. Activate MCP servers: `.\scripts\install-mcp.ps1`, then point your AI client at `.mcp.json`.
 5. Run the no-engine prototype: `dotnet run --project prototypes/StealthSim -- --test` (77/77).
 

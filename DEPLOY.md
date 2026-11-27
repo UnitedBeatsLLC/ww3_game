@@ -1,6 +1,6 @@
 # DEPLOY — setup and run (Windows 10, low-spec laptop)
 
-**Version:** 1.0.2 (see [VERSION.md](VERSION.md)).
+**Version:** 1.0.3 (see [VERSION.md](VERSION.md)).
 
 ## Prereqs (current machine state, 2026-11-26)
 
@@ -23,8 +23,15 @@
 ## Install
 
 ```powershell
+# One command: full admin-free bootstrap (dotnet SDK, submodules, Godot MCP build, health checks)
+powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1
+
+# Then, MCP deps
 .\scripts\install-mcp.ps1
 ```
+
+Unity (Hub + 6000.6.x editor) installs via `scripts\install-unity.ps1` — run it from an
+**elevated** PowerShell; the editor step needs admin and ~10 GB+ free disk.
 
 Re-run after any submodule pull; rebuild TS (`npm run build`) in the
 `Coding-Solo.godot-mcp` submodule after `git pull` inside it.

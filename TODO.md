@@ -1,6 +1,10 @@
-# TODO — granular short-term tasks (v1.0.2)
+# TODO — granular short-term tasks (v1.0.3)
 
 ## Verified working (keep green)
+- [x] One-command admin-free bootstrap `scripts/bootstrap.ps1` (dotnet + submodules + Godot MCP + checks) (v1.0.3)
+- [x] Elevated Unity installer `scripts/install-unity.ps1` (Hub + 6000.6.x editor, disk/elevation guards) (v1.0.3)
+- [x] `scripts/run_checks.py` auto-resolves `~/.dotnet` + lists new scripts (v1.0.3)
+- [x] Unity Hub 4.0.2 installed per-user via winget (v1.0.3)
 - [x] Dev environment bootstrap: per-user .NET SDK 10.0.404 at `~/.dotnet` + `PATH`/`DOTNET_ROOT` (v1.0.2)
 - [x] All 24 MCP submodules initialized (`git submodule update --init --recursive --depth 1`) (v1.0.2)
 - [x] Godot G1 MCP TypeScript bridge built (`Coding-Solo.godot-mcp` → `build/index.js`) (v1.0.2)
@@ -100,7 +104,7 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Install Unity Hub (MSIX, per-user) + **Unity 6000.6.x** editor (needs UAC elevation + ~10 GB disk)
+- [ ] Install the Unity **editor** (run `scripts\install-unity.ps1` from an elevated PowerShell; needs ~10 GB free)
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
 - [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
 - [ ] Author the MCP-driven URP activation (AnkleBreaker bridge `package_add` + settings write) to script the above

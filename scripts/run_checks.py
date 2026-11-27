@@ -13,6 +13,22 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
+# The project bootstrap installs .NET per-user to ~/.dotnet (see scripts/bootstrap.ps1).
+# A freshly-created shell may not have refreshed its PATH, so make `dotnet` resolvable here
+# without requiring a re-login. Prepend only when the directory actually exists.
+def _prepend_user_dotnet_to_path():
+    dotnet_dir = Path.home() / '.dotnet'
+    if not dotnet_dir.is_dir():
+        return
+    dotnet_str = str(dotnet_dir)
+    current = os.environ.get('PATH', '')
+    entries = current.split(os.pathsep)
+    if dotnet_str not in entries:
+        os.environ['PATH'] = dotnet_str + os.pathsep + current
+    os.environ.setdefault('DOTNET_ROOT', dotnet_str)
+
+_prepend_user_dotnet_to_path()
+
 def check_doc_links():
     print("\n== Checking Core Governance & Documentation Links")
     required_files = [
@@ -22,6 +38,7 @@ def check_doc_links():
         'docs/MCP_SETUP.md', 'docs/MCP_TESTS.md', 'scripts/mcp-call.js',
         'scripts/mcp-session.js', 'scripts/mcp-run.py', 'scripts/install-mcp.ps1',
         'scripts/run-all-checks.ps1', 'scripts/tray_manager.py',
+        'scripts/bootstrap.ps1', 'scripts/install-unity.ps1',
         'prototypes/StealthSim/Program.cs',
         'unity-test/Assets/Act1/PlayerMove.cs',
         'unity-test/Assets/Act1/PatrolMover.cs',

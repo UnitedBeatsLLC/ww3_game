@@ -1,4 +1,4 @@
-# MEMORY — architectural observations (v1.0.2)
+# MEMORY — architectural observations (v1.0.3)
 
 - Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (9 Unity +
   8 Unreal + 7 Godot). Upstreams are source of truth; `.mcp.json` default-on is
@@ -20,7 +20,9 @@
   `scripts/mcp-call.js` (one-shot stdio call), `scripts/mcp-session.js`
   (persistent session for run→poll→stop), `scripts/mcp-run.py` (file-param
   variant with `$file` inline), `scripts/install-mcp.ps1` (Node/Python deps),
-  `scripts/run_checks.py` (universal health runner — exits 0 when green).
+  `scripts/run_checks.py` (universal health runner — exits 0 when green),
+  `scripts/bootstrap.ps1` (admin-free, one-command green), and
+  `scripts/install-unity.ps1` (elevated Hub + editor installer).
 - `scripts/run_checks.py` now passes fully after two fixes: (1) `dotnet` on PATH,
   (2) Godot G1 MCP TypeScript built (`npm run build` produces `build/index.js`).
   Unreal R8 is intentionally a non-blocking timeout note (research-only).
@@ -32,3 +34,6 @@
   `package-lock.json`; revert it after building MCP submodules.
 - Dashboard keeps an embedded version string that must match `VERSION.md`
   (`scripts/run_checks.py` enforces this). Bump both together on every release.
+- Unity Hub 4.0.2 is installed per-user (MSIX). The Unity **editor** is NOT yet
+  installed: it needs UAC elevation and ~10 GB+ free disk (machine had ~16 GB
+  free). `scripts/install-unity.ps1` codifies the install for an elevated prompt.

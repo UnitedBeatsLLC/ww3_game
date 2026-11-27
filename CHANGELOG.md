@@ -2,6 +2,13 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.3 — 2026-11-26 — One-Command Bootstrap & Unity Install Scripts
+- **`scripts/bootstrap.ps1` (new)**: idempotent, admin-free developer bootstrap — ensures a .NET 10 SDK (per-user `~/.dotnet`), initializes all MCP submodules, builds the Godot G1 MCP bridge, and runs `scripts/run_checks.py`. Verified to exit 0 on this machine.
+- **`scripts/install-unity.ps1` (new)**: installs Unity Hub (per-user MSIX) + Unity 6000.6.x editor via winget with elevation + disk-space guards; prints URP/Very-Low next steps. (Editor step requires an elevated PowerShell.)
+- **`scripts/run_checks.py`**: now auto-prepends `~/.dotnet` to `PATH` (and sets `DOTNET_ROOT`) so the StealthSim check works on a fresh clone without a re-login; added the two new scripts to the governance file list.
+- **Installed Unity Hub 4.0.2** per-user on this machine via winget (editor install remains blocked on UAC elevation + ~16 GB free disk).
+- **Governance sync**: bumped `VERSION.md` to 1.0.3 and synchronized `dashboard.html` and docs.
+
 ## 1.0.2 — 2026-11-26 — Environment Bootstrap & Canonical Unity Project Scaffold
 - **Dev environment bootstrap (Windows 10, non-admin)**:
   - Installed .NET SDK 10.0.404 per-user to `~/.dotnet` via the official `dotnet-install.ps1` (no elevation required), wired `C:\Users\jakeg\.dotnet` into the user `PATH` and set `DOTNET_ROOT`.
