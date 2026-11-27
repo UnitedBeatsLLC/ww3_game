@@ -2,6 +2,15 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.4 — 2026-11-26 — Zero-Sqrt Corrections & Repo Hygiene
+- **Zero-square-root corrections (Act 1 Unity scripts, mirrored in `unity-test/` + `unity-project/`)**:
+  - `SurvivalSystem.CheckGameOverConditions`: multi-guard capture check now uses `sqrMagnitude <= (1.8f * 1.8f)` instead of `Vector3.Distance`.
+  - `SurvivalSystem.CheckLightExposure`: >30m light-zone distance pre-cull now uses `sqrMagnitude > (30f * 30f)`.
+  - `CheckpointTrigger.TriggerSecurityAlarm`: siren broadcast radius check now uses `sqrMagnitude <= (sirenBroadcastRadius^2)`.
+  - Eliminates the last three `Vector3.Distance` calls across the Act 1 scripts, matching the documented zero-sqrt goal (StealthSim parity already square-root-free).
+- **Repo hygiene**: removed 17 near-identical dashboard screenshots (`dashboard_v085.png`–`dashboard_v101.png`, ~11 MB) that were only referenced as bloat in the README.
+- **Governance sync**: bumped `VERSION.md` to 1.0.4 and synchronized `dashboard.html` + docs.
+
 ## 1.0.3 — 2026-11-26 — One-Command Bootstrap & Unity Install Scripts
 - **`scripts/bootstrap.ps1` (new)**: idempotent, admin-free developer bootstrap — ensures a .NET 10 SDK (per-user `~/.dotnet`), initializes all MCP submodules, builds the Godot G1 MCP bridge, and runs `scripts/run_checks.py`. Verified to exit 0 on this machine.
 - **`scripts/install-unity.ps1` (new)**: installs Unity Hub (per-user MSIX) + Unity 6000.6.x editor via winget with elevation + disk-space guards; prints URP/Very-Low next steps. (Editor step requires an elevated PowerShell.)

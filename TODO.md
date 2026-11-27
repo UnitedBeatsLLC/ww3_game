@@ -1,6 +1,8 @@
-# TODO — granular short-term tasks (v1.0.3)
+# TODO — granular short-term tasks (v1.0.4)
 
 ## Verified working (keep green)
+- [x] Zero-sqrt corrections: capture/light-cull/siren checks in `SurvivalSystem.cs` + `CheckpointTrigger.cs` (v1.0.4)
+- [x] Repo hygiene: removed 17 near-identical dashboard screenshots (~11 MB) (v1.0.4)
 - [x] One-command admin-free bootstrap `scripts/bootstrap.ps1` (dotnet + submodules + Godot MCP + checks) (v1.0.3)
 - [x] Elevated Unity installer `scripts/install-unity.ps1` (Hub + 6000.6.x editor, disk/elevation guards) (v1.0.3)
 - [x] `scripts/run_checks.py` auto-resolves `~/.dotnet` + lists new scripts (v1.0.3)

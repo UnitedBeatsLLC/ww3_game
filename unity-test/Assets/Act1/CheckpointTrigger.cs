@@ -185,7 +185,7 @@ public class CheckpointTrigger : MonoBehaviour
             {
                 var g = cachedGuards[i];
                 if (g == null) continue;
-                if (Vector3.Distance(transform.position, g.transform.position) <= sirenBroadcastRadius)
+                if ((transform.position - g.transform.position).sqrMagnitude <= (sirenBroadcastRadius * sirenBroadcastRadius))
                 {
                     g.ReceiveRadioAlert(transform.position);
                     g.currentState = PatrolMover.GuardState.Alert;

@@ -334,8 +334,9 @@ public class SurvivalSystem : MonoBehaviour
                 var g = cachedGuards[i];
                 if (g != null && g.currentState == PatrolMover.GuardState.Alert)
                 {
-                    float dist = Vector3.Distance(transform.position, g.transform.position);
-                    if (dist <= 1.8f)
+                    // Squared-distance capture check avoids square root on low-spec hardware
+                    float distSq = (transform.position - g.transform.position).sqrMagnitude;
+                    if (distSq <= (1.8f * 1.8f))
                     {
                         isGameOver = true;
                         gameOverReason = "CAPTURED BY CURFEW PATROL";
@@ -461,8 +462,8 @@ public class SurvivalSystem : MonoBehaviour
                 var lz = lightZones[i];
                 if (lz != null)
                 {
-                    // Skip distance evaluations if light zone is excessively distant (>30m)
-                    if (Vector3.Distance(transform.position, lz.transform.position) > 30.0f) continue;
+                    // Skip distance evaluations if light zone is excessively distant (>30m) using squared distance
+                    if ((transform.position - lz.transform.position).sqrMagnitude > (30.0f * 30.0f)) continue;
 
                     if (lz.IsPlayerInside())
                     {

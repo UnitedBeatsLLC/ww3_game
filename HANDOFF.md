@@ -1,4 +1,4 @@
-# HANDOFF — session 2026-11-26 (v1.0.2)
+# HANDOFF — session 2026-11-26 (v1.0.4)
 
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
@@ -60,6 +60,20 @@ Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
   MCP submodules so the superproject stays clean.
 - **Version bump = 3 edits:** `VERSION.md`, `CHANGELOG.md` entry, and the
   embedded `1.0.x` string in `dashboard.html` (enforced by `run_checks.py`).
+
+## Code review pass (Act 1 Unity scripts)
+
+- Grepped `unity-test/Assets/Act1/*.cs` for sqrt hot spots. Found and fixed the
+  last three `Vector3.Distance` calls (capture check + light-zone cull in
+  `SurvivalSystem.cs`, siren radius in `CheckpointTrigger.cs`) → `sqrMagnitude`,
+  mirroring the fix into `unity-project/`. Remaining `.magnitude`/`Mathf.Sqrt`
+  uses in `PatrolMover.cs`/`LightExposureZone.cs` are required (raycast max
+  distances, penumbra falloff, one-time patrol segment pre-cache) — not bugs.
+- No `foreach` enumerator allocations remain in the Act 1 scripts (all indexed
+  `for` loops with cached arrays).
+- Logic review of `PatrolMover` state machine, `SurvivalSystem` meters, and
+  `PlayerMove` inputs found no crash-level defects; `currentSensorInterval = 0`
+  in Alert/Suspicious intentionally yields per-frame (60Hz) sensing.
 
 ## Next priority (from TODO.md)
 

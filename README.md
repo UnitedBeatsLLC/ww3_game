@@ -6,7 +6,7 @@ Pillars: stealth over shooting (cone-of-vision, noise, light/shadow, curfew); su
 
 ## Status
 
-**Active pre-production (v1.0.2).** Last significant activity: **2026-11-26** — environment bootstrap (per-user .NET 10 SDK, all 24 MCP submodules initialized, Godot MCP bridge built) and promotion of `unity-project/` to a full, openable Act 1 Unity project. Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec performance optimization, checkpoint bribery audio, shelter/safehouse distance optimization, and multi-guard raycast interleaving.
+**Active pre-production (v1.0.4).** Last significant activity: **2026-11-26** — environment bootstrap (per-user .NET 10 SDK, all 24 MCP submodules initialized, Godot MCP bridge built), promotion of `unity-project/` to a full Act 1 Unity project, one-command `scripts/bootstrap.ps1`, Unity installer scripts, and zero-sqrt corrections across guard capture/light-culling/siren checks. Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec performance optimization, checkpoint bribery audio, shelter/safehouse distance optimization, and multi-guard raycast interleaving.
 
 Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on Intel HD 520 + dual-core). Unreal Engine 5 is research-only (docs + MCP — too heavy for the dev laptop, see `docs/ENGINE_DECISION.md`). Built AI-first with Model Context Protocol (MCP) servers for Unity + Unreal.
 
@@ -19,8 +19,6 @@ Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on
 - `prototypes/` — pure C# / console prototypes (no engine needed), including a top-down console stealth sim (patrol cones, noise, light) — **77/77 tests passing**
 - `godot-test/` — engine test project; `scripts/` — setup scripts
 - `.mcp.json` / `.vscode/mcp.json` — MCP client config
-
-Note: 17 near-identical dashboard screenshots (`dashboard_v085.png`–`dashboard_v101.png`, ~680 KB each) are committed at the root — bloat worth cleaning up.
 
 ## Quickstart (Windows 10, low-spec)
 
