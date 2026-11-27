@@ -1,4 +1,4 @@
-# MEMORY — architectural observations (v1.0.6)
+# MEMORY — architectural observations (v1.0.7)
 
 - Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (9 Unity +
   8 Unreal + 7 Godot). Upstreams are source of truth; `.mcp.json` default-on is

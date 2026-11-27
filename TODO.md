@@ -1,4 +1,4 @@
-# TODO — granular short-term tasks (v1.0.6)
+# TODO — granular short-term tasks (v1.0.7)
 
 ## Verified working (keep green)
 - [x] Act 1 scene: removed duplicate `PatrolMover` on `Patrol_02` + added `Player` tag (v1.0.6)

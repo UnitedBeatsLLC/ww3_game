@@ -1,4 +1,4 @@
-# HANDOFF — session 2026-11-26 (v1.0.6)
+# HANDOFF — session 2026-11-26 (v1.0.7)
 
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin

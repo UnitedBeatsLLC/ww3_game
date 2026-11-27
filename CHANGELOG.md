@@ -2,6 +2,14 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.7 — 2026-11-26 — Health Runner Scene Integrity + Godot Engine Checks
+- **`scripts/run_checks.py` (enhanced)**:
+  - New `check_scene_integrity()` — verifies the Player tag is set, `TagManager` defines `Player`, `Act1_Starter.unity` has >= 2 `PatrolMover` and the `SurvivalSystem`/`PlayerMove` components (guards against the duplicate-guard regression fixed in v1.0.6).
+  - New `check_godot_engine()` — runs `GODOT_PATH --version` (falls back to `tools/godot/Godot_v4.3-stable_win64_console.exe`) and reports the resolved engine version.
+  - Both checks are wired into the all-green gate.
+- **`dashboard.html`**: corrected the MCP fleet count from 23 → 24 vendored servers (9 Unity + 8 Unreal + 7 Godot).
+- **Governance sync**: bumped `VERSION.md` to 1.0.7 and synchronized docs.
+
 ## 1.0.6 — 2026-11-26 — Act 1 Scene Bug Fix & Wiring Gap Documentation
 - **Fixed duplicate `PatrolMover` on `Patrol_02`** in `Act1_Starter.unity` (both `unity-test/` and `unity-project/`): the guard had two `PatrolMover` components — one with Patrol_01's waypoints and one with the correct Patrol_02 waypoints. Removed the stray duplicate so `FindObjectsByType<PatrolMover>` sees exactly two patrol guards.
 - **Player tag**: added the `Player` tag to `TagManager.asset` and set the Player GameObject's tag from `Untagged` → `Player`, so `GameObject.FindWithTag("Player")` resolves directly instead of relying on the fallback.
