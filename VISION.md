@@ -1,6 +1,6 @@
 # VISION — WW3: Escape from North Korea
 
-**Version:** 0.1.0 (see [VERSION.md](VERSION.md)) — pre-production, Unity-first.
+**Version:** 1.0.2 (see [VERSION.md](VERSION.md)) — pre-production, Unity-first.
 
 ## Ultimate goal
 Ship a complete low-spec stealth-survival game: escape Chongjin as WW3 erupts,

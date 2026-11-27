@@ -1,6 +1,6 @@
 # ROADMAP — major structural milestones
 
-**Version:** 1.0.1 (see [VERSION.md](VERSION.md)).
+**Version:** 1.0.2 (see [VERSION.md](VERSION.md)).
 
 ## M1 — Vertical slice: Act 1 Blackout Chongjin (Milestone Completed & Production Verified v1.0.1)
 - 1 street 60x20m, night + fog + searchlight, 2 patrols + 1 checkpoint guard.

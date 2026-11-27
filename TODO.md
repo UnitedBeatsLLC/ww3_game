@@ -1,6 +1,11 @@
-# TODO — granular short-term tasks (v1.0.1)
+# TODO — granular short-term tasks (v1.0.2)
 
 ## Verified working (keep green)
+- [x] Dev environment bootstrap: per-user .NET SDK 10.0.404 at `~/.dotnet` + `PATH`/`DOTNET_ROOT` (v1.0.2)
+- [x] All 24 MCP submodules initialized (`git submodule update --init --recursive --depth 1`) (v1.0.2)
+- [x] Godot G1 MCP TypeScript bridge built (`Coding-Solo.godot-mcp` → `build/index.js`) (v1.0.2)
+- [x] `scripts/run_checks.py` exits 0 (docs + dashboard + StealthSim + tray + Godot MCP) (v1.0.2)
+- [x] Canonical `unity-project/` scaffold: full Act 1 scene + scripts + ProjectSettings (v1.0.2)
 - [x] Multi-Guard Vision Raycast Interleaving Frame-Budgeting in `PatrolMover.cs` (v1.0.1)
 - [x] Patrol Segment Length Pre-Caching in `PatrolMover.cs` (v1.0.1)
 - [x] Zero-Square-Root Distance Comparisons Across All Guard AI Systems (v1.0.1)
@@ -95,9 +100,13 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Unity URP scaffold in `unity-project/` (Hub 2022.3 LTS, 3D URP, Very Low preset)
-- [ ] Godot editor path: `launch_editor` on `godot-test`, author test scene
+- [ ] Install Unity Hub (MSIX, per-user) + **Unity 6000.6.x** editor (needs UAC elevation + ~10 GB disk)
+- [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
+- [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
+- [ ] Author the MCP-driven URP activation (AnkleBreaker bridge `package_add` + settings write) to script the above
+- [ ] Godot editor path: `launch_editor` on `godot-test`, author test scene (needs `tools/godot/` editor binary)
 
 ## Hygiene (nondestructive)
-- [ ] Re-run `python3 scripts/run_checks.py` after any submodule pull
-- [ ] Keep version bumps in `VERSION.md` + `CHANGELOG.md`, reference in commit msg
+- [ ] Re-run `python scripts/run_checks.py` after any submodule pull (use `python`, not `python3`)
+- [ ] Rebuild Godot MCP TS after pulling `Coding-Solo.godot-mcp`: `npm install && npm run build` (then `git checkout -- package-lock.json`)
+- [ ] Keep version bumps in `VERSION.md` + `CHANGELOG.md` + `dashboard.html`, reference in commit msg

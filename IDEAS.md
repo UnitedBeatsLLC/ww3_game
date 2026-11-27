@@ -1,5 +1,9 @@
 # IDEAS — aggressive pivots and expansions
 
+0. **One-command bootstrap:** turn this session's manual env setup into
+   `scripts/bootstrap.ps1` — per-user .NET install, submodule init, Godot MCP
+   build, `run_checks.py`, all idempotent. Make the repo clone→green in one
+   command on a fresh Windows box.
 1. **Dashboard-first workflow:** this repo now has [dashboard.html](dashboard.html)
    consolidating Run / MCP / Docs / Scripts on one page. Next: live log tail
    + one-click MCP smoke buttons (Tauri shell-out) instead of pasted commands.

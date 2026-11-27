@@ -2,6 +2,19 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.0.2 — 2026-11-26 — Environment Bootstrap & Canonical Unity Project Scaffold
+- **Dev environment bootstrap (Windows 10, non-admin)**:
+  - Installed .NET SDK 10.0.404 per-user to `~/.dotnet` via the official `dotnet-install.ps1` (no elevation required), wired `C:\Users\jakeg\.dotnet` into the user `PATH` and set `DOTNET_ROOT`.
+  - Verified `prototypes/StealthSim`: **77/77 tests passing** and benchmark **~333k steps/sec** on the target dual-core laptop.
+  - Initialized all 24 MCP submodules (`git submodule update --init --recursive --depth 1`), unblocking the `unity-test` local package reference to `com.anklebreaker.unity-mcp`.
+  - Built the Godot G1 MCP TypeScript bridge (`Coding-Solo.godot-mcp`, `npm install && npm run build`) so `scripts/run_checks.py` now passes its Godot protocol handshake.
+  - Confirmed `python scripts/run_checks.py` exits 0 (all health checks green; Unreal R8 remains a non-blocking cold-start note).
+- **Canonical Unity project scaffold (`unity-project/`)**:
+  - Promoted `unity-project/` from a placeholder README to a full, openable Unity 6.0 project by mirroring the verified `unity-test/` Act 1 starter (scripts, scene, Packages, ProjectSettings), minus test screenshots.
+  - Added `unity-project/README.md` (open/run instructions) and `unity-project/URP_SETUP.md` (exact render-pipeline activation + Very Low lock + rollback).
+  - Kept the built-in render pipeline for zero package-resolution risk; URP is a documented project-setting change, not a script change.
+- **Governance sync**: bumped `VERSION.md` to 1.0.2 and synchronized `dashboard.html`, `README.md`, `ROADMAP.md`, `TODO.md`, `MEMORY.md`, `DEPLOY.md`, `VISION.md`, `IDEAS.md`, and `HANDOFF.md`.
+
 ## 1.0.1 — 2026-11-04 — Milestone 1 Multi-Guard Raycast Interleaving & Squared Distance Optimization
 - **Multi-Guard Vision Raycast Interleaving & Zero-Sqrt Optimizations (`PatrolMover.cs`)**:
   - Implemented low-spec multi-guard vision raycast frame-budgeting (`guardIndex % 2 == Time.frameCount % 2`) that interleaves line-of-sight raycasts across active guards under sub-60fps loads while preserving vision persistence via cached states.

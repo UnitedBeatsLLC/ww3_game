@@ -1,21 +1,34 @@
-# MEMORY — architectural observations (v0.1.0)
+# MEMORY — architectural observations (v1.0.2)
 
-- Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (8 Unity +
-  8 Unreal + 7 Godot + plugin). Upstreams are source of truth; `.mcp.json`
-  default-on is only `unity-anklebreaker`, rest `disabled` (one Unity bridge at
-  a time — they share the Editor connection).
-- Two testbeds, different fates: `unity-test/` is **versioned** (Act 1 starter
-  scene + scripts committed); `godot-test/` is a minimal gl_compatibility probe;
-  `unity-project/` is still a placeholder README; `tools/` holds only gitignored
-  local engine binaries.
+- Repo is **MCP-toolchain-first**: 24 submodules under `mcp-servers/` (9 Unity +
+  8 Unreal + 7 Godot). Upstreams are source of truth; `.mcp.json` default-on is
+  only `unity-anklebreaker`, rest `disabled` (one Unity bridge at a time — they
+  share the Editor connection). As of v1.0.2 all submodules are **initialized**
+  (`git submodule update --init --recursive --depth 1`), which unblocks the
+  `unity-test`/`unity-project` local package reference to the AnkleBreaker plugin.
+- Two Unity testbeds: `unity-test/` is the **versioned MCP round-trip testbed**
+  (Act 1 starter scene + scripts, Unity 6000.6.7f1); `unity-project/` is now the
+  **canonical Act 1 project** (mirror of unity-test minus screenshots, built-in
+  RP, URP activation documented in `unity-project/URP_SETUP.md`). Act 1 scripts
+  are render-pipeline agnostic (IMGUI/Gizmos only), so the URP switch is purely
+  project-settings work.
+- **Dev environment is non-admin.** Machine-wide installs (Unity editor) require
+  UAC and are blocked in unattended sessions. Per-user installs work: .NET 10 SDK
+  lives in `C:\Users\jakeg\.dotnet` (set via `dotnet-install.ps1`), user `PATH`
+  + `DOTNET_ROOT` updated. `python` is the correct command (no `python3` shim).
 - Scripts are already minimal and single-purpose — do NOT merge them:
   `scripts/mcp-call.js` (one-shot stdio call), `scripts/mcp-session.js`
   (persistent session for run→poll→stop), `scripts/mcp-run.py` (file-param
-  variant with `$file` inline), `scripts/install-mcp.ps1` (Node/Python deps).
+  variant with `$file` inline), `scripts/install-mcp.ps1` (Node/Python deps),
+  `scripts/run_checks.py` (universal health runner — exits 0 when green).
+- `scripts/run_checks.py` now passes fully after two fixes: (1) `dotnet` on PATH,
+  (2) Godot G1 MCP TypeScript built (`npm run build` produces `build/index.js`).
+  Unreal R8 is intentionally a non-blocking timeout note (research-only).
 - Known fragile points: U-T15 game-view screenshot writes no file (use position
   polling instead); one-shot clients can't poll Godot `get_debug_output`
   (needs persistent session); Unity domain reload ~2–4 min on dual-core after
   script add; Safe Mode trips on Rider/VS TestRunner packages (removed from
-  manifest); `jackwrichards.UnityMCP` submodule path untracked — verify intent.
-- Submodules currently dirty (see [TODO.md](TODO.md)) — always inspect per
-  submodule before any superproject commit.
+  manifest). Submodule working trees must stay clean — `npm install` mutates
+  `package-lock.json`; revert it after building MCP submodules.
+- Dashboard keeps an embedded version string that must match `VERSION.md`
+  (`scripts/run_checks.py` enforces this). Bump both together on every release.
