@@ -41,3 +41,7 @@ node_modules/
 # Python (Unreal remote-exec helpers)
 __pycache__/
 .venv/
+
+# HyperNexus runtime state (never track)
+.hypernexus/
+**/.hypernexus/
