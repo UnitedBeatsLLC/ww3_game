@@ -71,4 +71,5 @@ No CI. Itch.io private Windows x64 (Very Low preset) is manual from Unity.
 ```
 
 Output: `builds/WW3_Act1.exe` (dev build; see `unity-project/Assets/Editor/BuildScript.cs`).
+One-command wrapper (background, log polling): `scripts\build-player.ps1`.
 Keep `Library/Temp/Logs/UserSettings` + `builds/` + `tools/godot/*` uncommitted (see [.gitignore](.gitignore)).
