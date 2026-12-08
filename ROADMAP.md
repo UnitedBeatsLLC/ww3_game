@@ -10,7 +10,7 @@
   * Pure-C# console sim verified in `prototypes/StealthSim` (77/77 tests passing).
   * Scene + patrol/player starter scripts live in `unity-test/` (see [docs/MCP_TESTS.md](docs/MCP_TESTS.md)).
   * Act 1 scene bug fix (v1.0.6): removed a duplicate `PatrolMover` on `Patrol_02`; Player now tagged `Player`.
-  * Remaining scene systems (checkpoint/safehouse triggers, searchlight, shelter, surfaces) are documented in [unity-project/SCENE_WIRING.md](unity-project/SCENE_WIRING.md).
+  * Act 1 scene fully wired (v1.0.8): checkpoint/safehouse triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones + `CameraFollow`, via the AnkleBreaker MCP bridge (see [unity-project/SCENE_WIRING.md](unity-project/SCENE_WIRING.md)); loop verified in playmode (win / interrogation+alarm / capture); URP 17.6.0 active; first Windows build `builds/WW3_Act1.exe`.
   * Multi-guard vision raycast frame-budgeting interleaving line-of-sight checks across frames.
   * Zero-square-root distance optimizations across all guard spatial, hearing, and alert checks.
   * Complete state idempotency on quick retry and zero-square-root environmental optimization.
@@ -106,6 +106,9 @@
 ## M4 — Presentation
 - Minimal HUD (stamina, suspicion diamonds, item count), pause, lo-fi audio
   (.wav 22kHz mono), Very Low quality preset locked.
+- State: HUD complete (meters + guard suspicion % + item-count buttons + contextual
+  prompts); Very Low locked (URP asset, Gamma, 1280x720); lo-fi procedural audio
+  live. **Open: Esc pause menu** (only missing GDD control), hand-playtest on HD 520.
 
 ## M5 — Release
 - Itch.io private Windows x64 playtest build; public demo after stability.

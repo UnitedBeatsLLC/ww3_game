@@ -1,4 +1,4 @@
-# TODO — granular short-term tasks (v1.0.7)
+# TODO — granular short-term tasks (v1.0.8)
 
 ## Verified working (keep green)
 - [x] Act 1 scene fully wired via AnkleBreaker MCP (v1.0.8): checkpoint/safehouse triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones + `CameraFollow`
@@ -113,11 +113,19 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` (checkpoint/safehouse triggers, searchlight + lamps, checkpoint guard, shelter, surfaces)
-- [ ] Install the Unity **editor** (run `scripts\install-unity.ps1` from an elevated PowerShell; needs ~10 GB free)
-- [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
-- [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
-- [ ] Author the MCP-driven URP activation (AnkleBreaker bridge `package_add` + settings write) to script the above
+- [ ] **Esc pause menu** (GDD controls + M4): `Time.timeScale` toggle + IMGUI overlay ([Esc] Resume / [R] Retry) — the only missing GDD control
+- [ ] One-command player build wrapper (`scripts/build-player.ps1` → headless `BuildScript.Build` → `builds/`)
+- [ ] Hand-playtest `builds/WW3_Act1.exe` on the HD 520: confirm 30fps+ Very Low, retry <3s, audio sanity
+- [ ] HUD: add `[Esc] Pause` to the help lines once the pause menu lands
+- [ ] M3 start: Papers timed-dialogue branching + sneak (vent/river) routes in `CheckpointTrigger`
+- [ ] Act 2 (`Papers or River`) scene scaffold + `docs/GAME_DESIGN.md` v0.2 (Act 2 acceptance)
+
+### Done recently (moved up from Next)
+- [x] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` (v1.0.8, via MCP bridge)
+- [x] Unity editor 6000.6.7f1 per-user install + Personal license (v1.0.8)
+- [x] Act 1 loop verified in playmode (win / interrogation+alarm / capture) (v1.0.8)
+- [x] Activate URP in `unity-project/` (v1.0.8, via MCP `package_add` + settings write)
+- [x] First Windows build `builds/WW3_Act1.exe` + headless `BuildScript.cs` (v1.0.8)
 - [x] Godot editor path: installed 4.3 stable + verified `godot-test` scene headless (exit 0); `GODOT_PATH` set (v1.0.5)
 
 ## Hygiene (nondestructive)
