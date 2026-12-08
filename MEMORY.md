@@ -57,5 +57,22 @@
 - Windows player builds: `windows-il2cpp` module installed (VS Build Tools 2022
   C++ toolchain present). Prefer headless builds —
   `Unity.exe -batchmode -quit -executeMethod BuildScript.Build` (see
-  `unity-project/Assets/Editor/BuildScript.cs`) — so no editor window pops up.
+  `unity-project/Assets/Editor/BuildScript.cs`, or `scripts/build-player.ps1`
+  wrapper) — so no editor window pops up.
   First dev build: `builds/WW3_Act1.exe` (gitignored).
+- **Hidden editor stalls the playmode loop** (Time.frameCount stays at 1 —
+  CameraFollow/AI look frozen while state reads stay healthy). Fix:
+  `PlayerSettings.runInBackground` is now ON (v1.2.0) and
+  `Application.runInBackground = true` is set at playtime; launch editors with
+  `Start-Process ... -WindowStyle Hidden` per user preference.
+- MCP automation driver: `scripts/mcp-batch.js` (JSON batch of tool calls, full
+  outputs to a temp dir). Write the calls file literally (write tool or
+  `printf '%s'`) — plain `printf` strips JSON backslash escapes. New scene code
+  written to disk needs `AssetDatabase.ImportAsset`/`Refresh` via the bridge
+  before `component_add` sees the type (execute_code compiles against core
+  Unity assemblies only — use AppDomain reflection to reach Assembly-CSharp).
+- **Fiction pivot (v1.2.0): the game is THE MILLER PROTOCOL**, a hyper-reactive
+  zombie survival (Ethan & Rogan vs the zombie race; Miller family Kyle/Augusty;
+  Underground Police = bribe faction; Resistance = hideout). The Miller
+  Protocol = Blue Serum + Z-Core + Black Bag (one per Act 2 route). See
+  `docs/GAME_DESIGN.md` v0.2. Old "WW3/North Korea" fiction is superseded.

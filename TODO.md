@@ -127,6 +127,7 @@
 - [x] **Esc pause menu** (GDD controls + M4) — shipped v1.2.0
 - [x] HUD `[Esc] Pause` help line — shipped v1.2.0
 - [x] Zombie visual pass + fiction re-skin — shipped v1.2.0
+- [x] One-command player build wrapper `scripts/build-player.ps1` + reusable `scripts/mcp-batch.js` driver — shipped v1.2.1
 - [x] Unity editor 6000.6.7f1 per-user install + Personal license (v1.0.8)
 - [x] Act 1 loop verified in playmode (win / interrogation+alarm / capture) (v1.0.8)
 - [x] Activate URP in `unity-project/` (v1.0.8, via MCP `package_add` + settings write)

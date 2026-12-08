@@ -51,3 +51,6 @@ __pycache__/
 .tormentnexus/audit/
 catalog.db
 tormentnexus.db
+
+# MCP game-view screenshots (runtime captures, never track)
+unity-project/Assets/Screenshots/

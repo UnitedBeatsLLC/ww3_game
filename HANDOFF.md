@@ -40,6 +40,35 @@
 >    `-batchmode -quit -executeMethod BuildScript.Build` (no editor window).
 > 5. Operational note: launching the GUI editor pops the project window — use
 >    headless batchmode for builds/automation, or `-WindowStyle Hidden` launches.
+>
+> **Addendum 2026-12-08 (v1.2.0/v1.2.1)** — fiction pivot + pause + zombie look:
+> 1. **THE MILLER PROTOCOL** fiction pivot (story bible `docs/GAME_DESIGN.md`
+>    v0.2): hyper-reactive zombie game. Ethan (playable) & Rogan vs the zombie
+>    race; infected Miller family (dad Kyle, mom Augusty) fight with the
+>    Resistance; the **Underground Police** (old-world precinct, bribe/tribute
+>    faction) run the checkpoints. **The three things that save Kyle** (decided
+>    by the AI per the brief): **Blue Serum** (Resistance route), **Z-Core**
+>    (Alpha zombie gland, hunt route), **Black Bag** (police-bribe route) —
+>    the Act 2 structure, one route per faction/loop.
+> 2. **Esc pause** (`PauseMenu.cs` + `PauseMenu.IsPaused` gates at the top of
+>    `PlayerMove.Update`/`SurvivalSystem.Update` — timeScale=0 alone leaks raw
+>    Input). Auto-restores timeScale on destroy so [R] retries never freeze.
+> 3. **Zombie look**: green fog/ambient, dead skybox, moon-green directional,
+>    zombie-green guards + emissive glow-eyes (Mat_ZombieEyes, ±Z faces since
+>    guards never rotate), emissive barrel fire (Mat_BarrelFire — no 2nd real
+>    light, potato budget). Player kept blue with faint emission for readability.
+> 4. **Gotcha**: hidden editor windows stall the playmode loop at frame=1 while
+>    MCP state reads still work — set `runInBackground` (now in PlayerSettings).
+>    Also: `unity_graphics_game_capture` renders the camera feed WITHOUT IMGUI
+>    overlays (use `unity_screenshot_game` for HUD captures, and expect only
+>    ~1 frame while the loop is stalled).
+> 5. `scripts/mcp-batch.js` is now a repo script (generic MCP batch driver);
+>    `scripts/build-player.ps1` wraps the headless build. Screenshot captures
+>    under `Assets/Screenshots/` are runtime junk — gitignored.
+> 6. Git: merged upstream runtime-state policy (never track .hypernexus/
+>    .tormentnexus sessions/caches/logs/dbs; keep agent_memory + sectioned
+>    memory as docs). All remote branches already merged; `backup/` branch
+>    intentionally left as a snapshot. v1.2.0 + v1.2.1 pushed to origin/main.
 
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
