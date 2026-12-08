@@ -8,7 +8,7 @@ using UnityEngine;
 public class CheckpointTrigger : MonoBehaviour
 {
     [Header("Checkpoint Parameters")]
-    public string checkpointName = "Chongjin Sector 4 Gate";
+    public string checkpointName = "Underground Police Post 4";
     public bool requiresPass = true;
     public bool playerHasPass = false;
     public bool alarmTriggered = false;
@@ -94,7 +94,7 @@ public class CheckpointTrigger : MonoBehaviour
                 // If crouching in deep shadow (exposure <= 0.20), guard squints and takes 4.5s to inspect
                 float effectiveGrace = (survival != null && survival.currentLightExposure <= 0.20f) ? 4.5f : interrogationGracePeriod;
                 interrogationTimer = effectiveGrace;
-                interrogationDialogue = "Halt! Curfew papers! Present identification immediately!";
+                interrogationDialogue = "Halt! Underground Police! Tribute or papers — choose fast.";
                 Debug.Log($"[Checkpoint] {checkpointName}: {interrogationDialogue} (Grace: {effectiveGrace:F1}s)");
             }
             else
@@ -167,7 +167,7 @@ public class CheckpointTrigger : MonoBehaviour
             pushDir.y = 0;
             if (pushDir.sqrMagnitude < 0.01f) pushDir = -transform.forward;
             playerTransform.position += pushDir.normalized * 2.5f;
-            Debug.Log($"[Checkpoint] {checkpointName}: Guard shoves Jun-ho back 2.5m!");
+            Debug.Log($"[Checkpoint] {checkpointName}: Officer shoves Ethan back 2.5m!");
         }
 
         // Play security siren audio

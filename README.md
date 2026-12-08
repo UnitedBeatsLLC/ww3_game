@@ -1,8 +1,19 @@
-# WW3: Escape from North Korea
+# THE MILLER PROTOCOL — hyper-reactive zombie survival
 
-A stealth-survival game: WW3 breaks out and you are a civilian in Chongjin with 72 hours before the northern front collapses. No guns-blazing — you sneak, barter, hide, and run: avoid patrols, manage hunger/cold/stamina, forge papers, bribe guards, cross the Tumen river into China, then the DMZ to freedom.
+The world fell to the **hyper-reactive zombie race** in 72 hours. You are
+**Ethan** — an ordinary man who refused to end — with **Rogan** at your back,
+the Resistance's radio in your ear, and the infected **Miller family** (dad
+**Kyle**, mom **Augusty**) to protect. Kyle was hit by a special Alpha zombie
+and has days to live. Saving him takes three things — **the Blue Serum, the
+Z-Core, and the Black Bag** — one from the Resistance, one from the Alpha
+itself, one bought from the corrupt **Underground Police** who still run the
+old world's checkpoints. That is the Miller Protocol: a fight for our
+civilization, won by people with no powers at all.
 
-Pillars: stealth over shooting (cone-of-vision, noise, light/shadow, curfew); survival pressure (hunger, cold, stamina, medicine, batteries); choices matter (papers vs bribe vs river vs tunnel, who you trust); low-spec stylized (night fog + searchlights carry the mood, not poly count).
+Pillars: stealth over shooting (cone-of-vision, noise, scream-alert horde
+convergence); survival pressure (hunger, cold, stamina, medicine, tea);
+choices matter (bribe vs sneak vs trust, and who you save first); low-spec
+stylized (green apocalypse fog + glowing eyes carry the horror, not poly count).
 
 ## Status
 

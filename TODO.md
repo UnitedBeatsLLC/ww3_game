@@ -1,6 +1,10 @@
-# TODO — granular short-term tasks (v1.0.8)
+# TODO — granular short-term tasks (v1.2.0)
 
 ## Verified working (keep green)
+- [x] Zombie fiction pivot (v1.2.0): story bible v0.2 — Ethan/Rogan, Miller family, Miller Protocol (Blue Serum / Z-Core / Black Bag), Underground Police + Resistance
+- [x] Esc pause menu (v1.2.0): timeScale + IMGUI overlay + `IsPaused` input gate + auto-restore
+- [x] Zombie look pass (v1.2.0): green fog, glow-eyes zombie guards, emissive fire, moonlight, dead sky
+- [x] Headless-editor ops fix (v1.2.0): `runInBackground` for hidden playmode automation
 - [x] Act 1 scene fully wired via AnkleBreaker MCP (v1.0.8): checkpoint/safehouse triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones + `CameraFollow`
 - [x] Act 1 loop verified via MCP playmode teleports (v1.0.8): win, interrogation→shove→alarm→radio, capture/lose
 - [x] URP 17.6.0 activated (`Assets/Settings/UniversalRP-LowQuality.asset`) + URP Lit materials (v1.0.8)
@@ -113,15 +117,16 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] **Esc pause menu** (GDD controls + M4): `Time.timeScale` toggle + IMGUI overlay ([Esc] Resume / [R] Retry) — the only missing GDD control
-- [ ] One-command player build wrapper (`scripts/build-player.ps1` → headless `BuildScript.Build` → `builds/`)
+- [ ] Act 2 scaffold: three-route structure (Blue Serum / Z-Core / Black Bag) + Rogan radio NPC + Kyle infection clock
+- [ ] Horde scream-alert pass: rename/re-tune `PatrolMover` radio convergence as zombie pack-scream (fiction fit)
 - [ ] Hand-playtest `builds/WW3_Act1.exe` on the HD 520: confirm 30fps+ Very Low, retry <3s, audio sanity
-- [ ] HUD: add `[Esc] Pause` to the help lines once the pause menu lands
-- [ ] M3 start: Papers timed-dialogue branching + sneak (vent/river) routes in `CheckpointTrigger`
-- [ ] Act 2 (`Papers or River`) scene scaffold + `docs/GAME_DESIGN.md` v0.2 (Act 2 acceptance)
+- [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text
+- [ ] Act 3 outline: The Last Bridge + Alone/Taken/Together endings in `docs/GAME_DESIGN.md`
 
 ### Done recently (moved up from Next)
-- [x] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` (v1.0.8, via MCP bridge)
+- [x] **Esc pause menu** (GDD controls + M4) — shipped v1.2.0
+- [x] HUD `[Esc] Pause` help line — shipped v1.2.0
+- [x] Zombie visual pass + fiction re-skin — shipped v1.2.0
 - [x] Unity editor 6000.6.7f1 per-user install + Personal license (v1.0.8)
 - [x] Act 1 loop verified in playmode (win / interrogation+alarm / capture) (v1.0.8)
 - [x] Activate URP in `unity-project/` (v1.0.8, via MCP `package_add` + settings write)

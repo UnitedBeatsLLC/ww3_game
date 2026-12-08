@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Defines an environmental warming or shelter zone (e.g. burn barrel, indoor boiler room, underground alcove).
-/// While inside this zone, Jun-ho recovers from cold/hypothermia instead of accumulating curfew frostbite.
+/// While inside this zone, Ethan recovers from cold/hypothermia instead of accumulating frostbite.
 /// </summary>
 public class ShelterZone : MonoBehaviour
 {

@@ -2,6 +2,32 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.2.0 — 2026-12-08 — THE MILLER PROTOCOL: zombie fiction pivot + Esc pause + zombie look
+- **Fiction pivot (v0.2 story bible)**: the game is now a hyper-reactive zombie
+  survival — Ethan & Rogan (ordinary superheroes) vs the zombie race, with the
+  infected Miller family (Kyle, Augusty), the Resistance, and the Underground
+  Police (bribe faction). **The Miller Protocol** = the three things that save
+  Kyle, decided here: **Blue Serum** (Resistance route), **Z-Core** (Alpha hunt
+  route), **Black Bag** (Underground Police bribe route) — one per faction/loop,
+  the spine of Act 2. See `docs/GAME_DESIGN.md` v0.2 + `VISION.md`.
+- **Esc pause menu** (`PauseMenu.cs`): timeScale toggle + IMGUI overlay, static
+  `IsPaused` input gate in `PlayerMove`/`SurvivalSystem` (raw Input leaks under
+  timeScale=0), auto-restore on destroy/reload (last GDD control, M4 done).
+- **Zombie look pass**: green apocalypse fog (exp, 0.022), flat sick ambient,
+  dead skybox + solid camera bg, moon-green directional; zombie-green guards
+  with emissive glow-eyes (both Z faces), desaturated-survivor player material
+  (with faint emission for readability), fake-fire emissive glow at the burn
+  barrel (keeps the 1-realtime-light potato budget).
+- **Fiction re-skin in code/scene**: HUD title, checkpoint = "Underground Police
+  Post 4" ("Tribute or papers"), safehouse = "Resistance Hideout", game-over =
+  "TAKEN BY HYPER-REACTIVE ZOMBIES", `[Esc] Pause` in HUD help.
+- **Ops fix**: hidden editor stalls the playmode loop (frame=1) — set
+  `PlayerSettings.runInBackground` + `Application.runInBackground` for hidden
+  automation sessions.
+- **Governance sync**: `VERSION.md` 1.2.0 + docs + dashboard.
+
+## 1.1.0 — 2026-12-08 — (folded into 1.2.0: pause + zombie visuals landed together)
+
 ## 1.0.8 — 2026-12-03 — Act 1 Scene Wiring Complete + URP + First Windows Build
 - **Scene wiring (via AnkleBreaker MCP bridge)**: `Act1_Starter.unity` now contains every
   system from `SCENE_WIRING.md` — `CheckpointTrigger` (bribe 2 rice, 3s interrogation

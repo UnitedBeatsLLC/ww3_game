@@ -2,7 +2,7 @@
 
 **Version:** 1.0.7 (see [VERSION.md](VERSION.md)).
 
-## M1 — Vertical slice: Act 1 Blackout Chongjin (Milestone Completed & Production Verified v1.0.1)
+## M1 — Vertical slice: Act 1 Outbreak Night (Milestone Completed & Production Verified v1.0.8)
 - 1 street 60x20m, night + fog + searchlight, 2 patrols + 1 checkpoint guard.
 - Win = reach safehouse; lose + retry < 3s; 30fps+ HD 520 Very Low locked.
 - State:
@@ -99,9 +99,10 @@
 - Mathematical mechanics verified in `prototypes/StealthSim` (12/12 automated tests).
 - Implemented in `unity-test/Assets/Act1/SurvivalSystem.cs`, `PlayerMove.cs`, and `ShelterZone.cs` with real-time debug HUD.
 
-## M3 — Choice systems
-- Papers timed dialogue, bribe (2 rice), sneak (vent/river), wire cutters;
-  Act 2 (Papers or River) + Act 3 (DMZ minefield/flare, Alone/Together endings).
+## M3 — Choice systems (the Miller Protocol)
+- Underground Police posts: papers timed dialogue, tribute (2 rice), sneak (vent/wire-cut);
+  Act 2 = the three routes (Blue Serum / Z-Core / Black Bag), Act 3 = The Last
+  Bridge with Alone / Together / Taken endings.
 
 ## M4 — Presentation
 - Minimal HUD (stamina, suspicion diamonds, item count), pause, lo-fi audio
