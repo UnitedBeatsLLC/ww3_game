@@ -1,6 +1,10 @@
 # TODO — granular short-term tasks (v1.0.7)
 
 ## Verified working (keep green)
+- [x] Act 1 scene fully wired via AnkleBreaker MCP (v1.0.8): checkpoint/safehouse triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones + `CameraFollow`
+- [x] Act 1 loop verified via MCP playmode teleports (v1.0.8): win, interrogation→shove→alarm→radio, capture/lose
+- [x] URP 17.6.0 activated (`Assets/Settings/UniversalRP-LowQuality.asset`) + URP Lit materials (v1.0.8)
+- [x] First Windows player build `builds/WW3_Act1.exe` + headless `Assets/Editor/BuildScript.cs` (v1.0.8)
 - [x] Act 1 scene: removed duplicate `PatrolMover` on `Patrol_02` + added `Player` tag (v1.0.6)
 - [x] `unity-project/SCENE_WIRING.md` — exact wiring guide for the remaining scene systems (v1.0.6)
 - [x] Godot 4.3 editor installed (portable, `tools/godot/`) + `GODOT_PATH` set + MCP `get_godot_version` verified (v1.0.5)

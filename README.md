@@ -6,7 +6,15 @@ Pillars: stealth over shooting (cone-of-vision, noise, light/shadow, curfew); su
 
 ## Status
 
-**Active pre-production (v1.0.7).** Last significant activity: **2026-11-26** — environment bootstrap (per-user .NET 10 SDK, all 24 MCP submodules initialized, Godot 4.3 + MCP bridge installed/verified), promotion of `unity-project/` to a full Act 1 Unity project, one-command `scripts/bootstrap.ps1`, Unity installer scripts, zero-sqrt corrections, and an Act 1 scene bug fix + wiring gap guide (`unity-project/SCENE_WIRING.md`). Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec performance optimization, checkpoint bribery audio, shelter/safehouse distance optimization, and multi-guard raycast interleaving.
+**Active pre-production (v1.0.8).** Last significant activity: **2026-12-03** —
+Act 1 scene fully wired via the AnkleBreaker MCP bridge (checkpoint/safehouse/
+lights/guard/shelter/surfaces + CameraFollow), Act 1 loop verified in playmode
+(win / interrogation+alarm / capture), URP 17.6.0 activated with URP Lit
+materials, and the first Windows player build (`builds/WW3_Act1.exe`, headless
+`BuildScript.cs`). Nov 26: environment bootstrap + `unity-project/` promotion
+(v1.0.7). Nov 10–11 shipped v0.9.6–v1.0.1: an Act 1 vertical slice with low-spec
+performance optimization, checkpoint bribery audio, shelter/safehouse distance
+optimization, and multi-guard raycast interleaving.
 
 Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on Intel HD 520 + dual-core). Unreal Engine 5 is research-only (docs + MCP — too heavy for the dev laptop, see `docs/ENGINE_DECISION.md`). Built AI-first with Model Context Protocol (MCP) servers for Unity + Unreal.
 
@@ -26,8 +34,9 @@ Primary engine: **Unity 2022 LTS / Unity 6 LTS + URP** (laptop-friendly, runs on
 
 1. **.NET SDK 10** — installed per-user at `~/.dotnet` (see `DEPLOY.md`). Verify: `dotnet --version`.
 2. **Submodules** — `git submodule update --init --recursive --depth 1` (already initialized).
-3. Install Unity Hub, then **Unity 6000.6.7f1** (or newer 6000.6.x — see `DEPLOY.md` and `scripts\install-unity.ps1`). Open `unity-project/` in the Hub. Set Quality to Very Low. Activate URP via `unity-project/URP_SETUP.md`.
-4. Activate MCP servers: `.\scripts\install-mcp.ps1`, then point your AI client at `.mcp.json`.
+3. **Unity 6000.6.7f1** — installed per-user (`C:\Users\jakeg\Unity\Hub\Editor\6000.6.7f1`) with the `windows-il2cpp` build module; Personal license active. Open `unity-project/` in Unity Hub. URP + Very Low are already active.
+4. MCP servers: `\scripts\install-mcp.ps1`, then point your AI client at `.mcp.json` (pi uses `.pi/mcp.json`).
 5. Run the no-engine prototype: `dotnet run --project prototypes/StealthSim -- --test` (77/77).
+6. Headless build: `Unity.exe -batchmode -quit -projectPath unity-project -executeMethod BuildScript.Build` → `builds/WW3_Act1.exe`.
 
 Do not install Unreal Engine on the dev laptop unless you free 80 GB+ and accept a 5 fps editor; research via MCP servers instead.

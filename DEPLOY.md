@@ -1,6 +1,6 @@
 # DEPLOY — setup and run (Windows 10, low-spec laptop)
 
-**Version:** 1.0.7 (see [VERSION.md](VERSION.md)).
+**Version:** 1.0.8 (see [VERSION.md](VERSION.md)).
 
 ## Prereqs (current machine state, 2026-11-26)
 
@@ -12,9 +12,13 @@
   `git submodule update --init --recursive --depth 1`.
 - **Godot MCP bridge** — built once: `cd mcp-servers/godot/Coding-Solo.godot-mcp && npm install && npm run build`
   (re-run after pulling that submodule).
-- **Unity** — NOT yet installed on this machine. Editor install requires admin
-  elevation (UAC) and ~10 GB+ free disk. Plan: Unity Hub (MSIX, per-user) then
-  Unity 6000.6.x editor via Hub/Winget. This project's scenes were authored in
+- **Unity** — **installed (2026-11-30)**: editor 6000.6.7f1 per-user at
+  `C:\Users\jakeg\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe` via the
+  `unity` CLI (winget `Unity.CLI`), Personal license activated, plus the
+  `windows-il2cpp` build module (VS Build Tools 2022 C++ toolchain present).
+  URP + Very Low are active in `unity-project/` (v1.0.8). Open the project:
+  `Unity.exe -projectPath <repo>\unity-project`. No admin needed. Fallback
+  (elevated) flow: `scripts\install-unity.ps1`. Scenes were authored in
   Unity 6000.6.7f1 (see `ProjectSettings/ProjectVersion.txt`).
 - Godot 4.3 stable: **installed** at `tools/godot/` (gitignored). `GODOT_PATH` is set
   to `tools\godot\Godot_v4.3-stable_win64_console.exe`. Verified:
@@ -31,8 +35,10 @@ powershell -ExecutionPolicy Bypass -File scripts\bootstrap.ps1
 .\scripts\install-mcp.ps1
 ```
 
-Unity (Hub + 6000.6.x editor) installs via `scripts\install-unity.ps1` — run it from an
-**elevated** PowerShell; the editor step needs admin and ~10 GB+ free disk.
+Unity (editor 6000.6.7f1) is already installed per-user via the `unity` CLI
+(winget `Unity.CLI`): `unity install 6000.6.7f1 --yes --accept-eula --no-cm`
+after `unity install-path --set C:\Users\jakeg\Unity\Hub\Editor`. The elevated
+fallback is `scripts\install-unity.ps1`.
 
 Re-run after any submodule pull; rebuild TS (`npm run build`) in the
 `Coding-Solo.godot-mcp` submodule after `git pull` inside it.
@@ -56,4 +62,13 @@ Re-run after any submodule pull; rebuild TS (`npm run build`) in the
 ## Build / release
 
 No CI. Itch.io private Windows x64 (Very Low preset) is manual from Unity.
-Keep `Library/Temp/Logs/UserSettings` + `tools/godot/*` uncommitted (see [.gitignore](.gitignore)).
+**Preferred (headless, no editor window):**
+
+```powershell
+& 'C:\Users\jakeg\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe' `
+  -batchmode -quit -projectPath <repo>\unity-project `
+  -executeMethod BuildScript.Build -logFile <repo>\builds\build.log
+```
+
+Output: `builds/WW3_Act1.exe` (dev build; see `unity-project/Assets/Editor/BuildScript.cs`).
+Keep `Library/Temp/Logs/UserSettings` + `builds/` + `tools/godot/*` uncommitted (see [.gitignore](.gitignore)).

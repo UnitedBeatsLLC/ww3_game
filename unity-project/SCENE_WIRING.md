@@ -1,5 +1,10 @@
 # Scene Wiring — Act1_Starter.unity completion
 
+> **✅ COMPLETED 2026-12-03 (v1.0.8)** — everything below was wired via the
+> AnkleBreaker MCP bridge and verified by property readback + playmode tests
+> (win / interrogation+alarm / capture paths all confirmed). Also added
+> `CameraFollow` on Main Camera and URP materials. Kept for reference.
+
 `unity-project/Assets/Act1_Starter.unity` is a **playable starter**: the Player
 (`PlayerMove` + `SurvivalSystem`) and two patrol guards (`PatrolMover`) are wired,
 the ground/camera/light exist, and the Player now uses the `Player` tag. The

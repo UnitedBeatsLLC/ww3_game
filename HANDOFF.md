@@ -1,5 +1,46 @@
 # HANDOFF — session 2026-11-26 (v1.0.7)
 
+> **Addendum 2026-11-30** — Unity + pi MCP wiring complete:
+> 1. **Unity CLI 1.2.0** installed (winget `Unity.CLI`, MSIX, `unity` on PATH).
+>    The old `unityhub.exe -- --headless` flow is deprecated; use `unity`.
+> 2. **Unity editor 6000.6.7f1 installed per-user, no UAC**: install-path moved
+>    to `C:\Users\jakeg\Unity\Hub\Editor` (`unity install-path --set`), then
+>    `unity install 6000.6.7f1 --yes --accept-eula --no-cm --no-elevate`.
+> 3. **Unity Personal license activated** (`unity auth login` +
+>    `unity license activate --personal --accept-eula`).
+> 4. **Verified end-to-end**: `unity-project/` opens in the editor (load ~55 s),
+>    AnkleBreaker plugin v2.41.4 auto-listens on `:7890`, and
+>    `node scripts/mcp-call.js … unity_list_instances` returns the live editor.
+> 5. **pi MCP config**: project `.pi/mcp.json` registers `unity-anklebreaker`
+>    (80 exposed tools / 338 total) + `godot-coding-solo` (14 tools), both
+>    verified connected via `pi mcp list`. Project trust saved in
+>    `~/.pi/agent/trust.json`. Run `/reload` (or start a new pi session) to
+>    expose the tools to the model. Repo-root `.mcp.json` stays the
+>    Claude/VS Code config; pi reads `.pi/mcp.json`.
+> 6. Backup MCP server builds restored (CoderGamester `Server~`,
+>    jackwrichards `unity-mcp-server`); stray `package-lock.json` files in
+>    submodules cleaned. `python scripts/run_checks.py` exits 0 (needs
+>    `~/.dotnet` on PATH in shells started before the SDK install).
+>
+> **Addendum 2026-12-03 (v1.0.8)** — Act 1 finished to first build:
+> 1. **Scene wiring done via MCP** (62 calls, `unity-project/SCENE_WIRING.md` now
+>    marked complete): CheckpointTrigger + SafehouseTrigger + Checkpoint Guard
+>    (Patrol_01 duplicate w/ gate waypoints) + 3 LightExposureZones +
+>    ShelterZone + 2 SurfaceZones; `checkpointGuard` reference wired.
+> 2. **Loop verified in playmode via MCP teleports**: victory ✓, interrogation
+>    (4.5s deep-shadow grace) → shove → siren → radio convergence ✓, capture
+>    (`CAPTURED BY CURFEW PATROL`) ✓, meters tick ✓. Game code: 0 exceptions.
+> 3. **URP 17.6.0 active** (`Assets/Settings/UniversalRP-LowQuality.asset` +
+>    URP Lit materials in `Assets/Settings/Materials/`; built-in Default-Material
+>    goes magenta under URP — always replace it). `CameraFollow` added (starter
+>    camera was static; 60m traverse ran off-frame).
+> 4. **First build**: `builds/WW3_Act1.exe` (dev, 166 MB) via MCP `unity_build`
+>    after `unity install-modules --editor-version 6000.6.7f1 -m windows-il2cpp`.
+>    Smoke-run OK. `Assets/Editor/BuildScript.cs` enables headless
+>    `-batchmode -quit -executeMethod BuildScript.Build` (no editor window).
+> 5. Operational note: launching the GUI editor pops the project window — use
+>    headless batchmode for builds/automation, or `-WindowStyle Hidden` launches.
+
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
 Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty

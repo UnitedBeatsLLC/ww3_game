@@ -8,10 +8,11 @@
   `unity-test`/`unity-project` local package reference to the AnkleBreaker plugin.
 - Two Unity testbeds: `unity-test/` is the **versioned MCP round-trip testbed**
   (Act 1 starter scene + scripts, Unity 6000.6.7f1); `unity-project/` is now the
-  **canonical Act 1 project** (mirror of unity-test minus screenshots, built-in
-  RP, URP activation documented in `unity-project/URP_SETUP.md`). Act 1 scripts
-  are render-pipeline agnostic (IMGUI/Gizmos only), so the URP switch is purely
-  project-settings work.
+  **canonical Act 1 project** (mirror of unity-test minus screenshots). **URP is
+  ACTIVE in `unity-project/` since v1.0.8** (`Assets/Settings/UniversalRP-LowQuality.asset`,
+  HDR/shadows off, Very Low = level 0, Gamma, 1280x720 windowed) — `unity-test/`
+  stays on built-in RP. Scene renderers use URP Lit materials in
+  `Assets/Settings/Materials/` (built-in Default-Material renders magenta under URP).
 - **Dev environment is non-admin.** Machine-wide installs (Unity editor) require
   UAC and are blocked in unattended sessions. Per-user installs work: .NET 10 SDK
   lives in `C:\Users\jakeg\.dotnet` (set via `dotnet-install.ps1`), user `PATH`
@@ -34,15 +35,27 @@
   `package-lock.json`; revert it after building MCP submodules.
 - Dashboard keeps an embedded version string that must match `VERSION.md`
   (`scripts/run_checks.py` enforces this). Bump both together on every release.
-- Unity Hub 4.0.2 is installed per-user (MSIX). The Unity **editor** is NOT yet
-  installed: it needs UAC elevation and ~10 GB+ free disk (machine had ~16 GB
-  free). `scripts/install-unity.ps1` codifies the install for an elevated prompt.
+- Unity is fully installed **per-user, no admin** (2026-11-30): Unity CLI 1.2.0
+  (MSIX, `unity` alias) + Unity Hub 4.0.2 (MSIX) + editor **6000.6.7f1** at
+  `C:\Users\jakeg\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe` (install-path
+  moved off `C:\Program Files` via `unity install-path --set`). Unity Personal
+  license activated (`unity license activate --personal --accept-eula`) under
+  the `lum kourlos` account (`unity auth login`). `scripts/install-unity.ps1`
+  (admin/winget flow) is now only the fallback path. Keep ~10 GB free for
+  editor + future Windows build module (editor alone took ~9 GB).
 - Godot 4.3 stable is installed portable at `tools/godot/` (gitignored) and
   `GODOT_PATH` points at `Godot_v4.3-stable_win64_console.exe`. The `godot-test`
   scene runs headless (exit 0) and the Coding-Solo MCP bridge resolves it via
   `GODOT_PATH` (`get_godot_version` → `4.3.stable`).
-- `Act1_Starter.unity` is a starter scene (player + 2 patrols + camera/light/
-  ground). The checkpoint/safehouse/searchlight/shelter/surface systems are
-  scripted + StealthSim-tested but not yet placed in the scene — see
-  `unity-project/SCENE_WIRING.md` for the exact wiring. v1.0.6 removed a
-  duplicate `PatrolMover` on `Patrol_02` and added the `Player` tag.
+- `Act1_Starter.unity` is **fully wired as of v1.0.8** (checkpoint/safehouse
+  triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones +
+  `CameraFollow`), done programmatically over the AnkleBreaker bridge per
+  `unity-project/SCENE_WIRING.md` (kept as reference). Playmode loop verified via
+  MCP teleports: win/interrogation/alarm/capture paths all fire. `SurvivalSystem`
+  starts with `hasForgedPapers = true` by design (papers valid → checkpoint
+  auto-clears; interrogation needs papers removed).
+- Windows player builds: `windows-il2cpp` module installed (VS Build Tools 2022
+  C++ toolchain present). Prefer headless builds —
+  `Unity.exe -batchmode -quit -executeMethod BuildScript.Build` (see
+  `unity-project/Assets/Editor/BuildScript.cs`) — so no editor window pops up.
+  First dev build: `builds/WW3_Act1.exe` (gitignored).

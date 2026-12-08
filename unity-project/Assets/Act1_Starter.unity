@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 439115510}
   - component: {fileID: 439115509}
   - component: {fileID: 439115508}
+  - component: {fileID: 439115511}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -211,6 +212,203 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &439115511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439115507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c55a151b5144eca4b9e1b02652c64d08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  target: {fileID: 0}
+  offset: {x: 0, y: 12, z: -10}
+  smoothTime: 0.25
+--- !u!1 &535716329
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 535716331}
+  - component: {fileID: 535716330}
+  m_Layer: 0
+  m_Name: Alley Streetlamp B
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &535716330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535716329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightExposureZone
+  zoneName: Alley Streetlamp B
+  radius: 5
+  baseRadius: 5
+  alertFocusRadiusMultiplier: 1.4
+  innerCoreRatio: 0.45
+  hasDenseFog: 1
+  fogScatteringFactor: 0.85
+  shadowCullingDistance: 22
+  isSweepingSpotlight: 0
+  sweepRangeX: 8
+  sweepSpeed: 1.2
+  baseSweepSpeed: 1.2
+  motorMechanicalJitter: 0.25
+  focusLingerTimer: 0
+  isAcquiringTarget: 0
+  acquisitionWarningTimer: 0
+  isFlickering: 0
+  flickerTimer: 0
+  baseExposureLevel: 0.5
+  sweepDirection: 1
+  sweepDecelerationTimer: 0
+  exposureLevel: 0.75
+  playerTransform: {fileID: 0}
+--- !u!4 &535716331
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535716329}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8, y: 3, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &677305475
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 677305477}
+  - component: {fileID: 677305476}
+  m_Layer: 0
+  m_Name: Curfew Searchlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &677305476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677305475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightExposureZone
+  zoneName: Curfew Searchlight
+  radius: 6
+  baseRadius: 6
+  alertFocusRadiusMultiplier: 1.4
+  innerCoreRatio: 0.45
+  hasDenseFog: 1
+  fogScatteringFactor: 0.85
+  shadowCullingDistance: 22
+  isSweepingSpotlight: 1
+  sweepRangeX: 8
+  sweepSpeed: 1.2
+  baseSweepSpeed: 1.2
+  motorMechanicalJitter: 0.25
+  focusLingerTimer: 0
+  isAcquiringTarget: 0
+  acquisitionWarningTimer: 0
+  isFlickering: 0
+  flickerTimer: 0
+  baseExposureLevel: 0.75
+  sweepDirection: 1
+  sweepDecelerationTimer: 0
+  exposureLevel: 0.75
+  playerTransform: {fileID: 0}
+--- !u!4 &677305477
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677305475}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &680081138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 680081140}
+  - component: {fileID: 680081139}
+  m_Layer: 0
+  m_Name: Metal Grate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &680081139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680081138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f849a21b3d54029b9e14a78c130d7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceZone
+  zoneName: Metal Grate
+  surfaceType: 2
+  zoneCenter: {x: 4, y: 0, z: -2}
+  zoneSize: {x: 4, y: 1, z: 4}
+--- !u!4 &680081140
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680081138}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4, y: 0, z: -2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &695196096
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,7 +454,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 1b4ffa15e5b8918419a1b4f1d825a9e3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -339,6 +537,36 @@ MonoBehaviour:
   pointA: {x: 10, y: 1, z: -4}
   pointB: {x: 10, y: 1, z: 4}
   speed: 3
+  investigateSpeed: 3.5
+  chaseSpeed: 4.5
+  viewDistance: 12
+  baseViewDistance: 12
+  viewAngle: 70
+  isFlashlightActive: 0
+  hasDenseFog: 1
+  fogExtinctionDistanceReduction: 0.166
+  flashlightSweepAngle: 45
+  flashlightSweepSpeed: 2.5
+  flashlightRange: 10
+  flashlightAngle: 50
+  searchlightAlertMultiplier: 2.5
+  silhouetteDetectionMultiplier: 1.8
+  glareBlindnessDistanceReduction: 0.3
+  targetPlayer: {fileID: 0}
+  currentState: 0
+  suspicionMeter: 0
+  suspicionRate: 0.8
+  cooldownRate: 0.35
+  hearingMultiplier: 1
+  searchWaitTime: 4
+  wallSoundOcclusionFactor: 0.35
+  radioBroadcastRadius: 25
+  tacticalFlankOffset: 0
+  investigationStage: 0
+  sensorTickInterval: 0.066
+  spatialSleepDistance: 35
+  sleepTickInterval: 0.5
+  dynamicLoadDecimationMultiplier: 1
 --- !u!1 &938653638
 GameObject:
   m_ObjectHideFlags: 0
@@ -384,7 +612,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 1b4ffa15e5b8918419a1b4f1d825a9e3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -467,6 +695,36 @@ MonoBehaviour:
   pointA: {x: -5, y: 1, z: -4}
   pointB: {x: -5, y: 1, z: 4}
   speed: 3
+  investigateSpeed: 3.5
+  chaseSpeed: 4.5
+  viewDistance: 12
+  baseViewDistance: 12
+  viewAngle: 70
+  isFlashlightActive: 0
+  hasDenseFog: 1
+  fogExtinctionDistanceReduction: 0.166
+  flashlightSweepAngle: 45
+  flashlightSweepSpeed: 2.5
+  flashlightRange: 10
+  flashlightAngle: 50
+  searchlightAlertMultiplier: 2.5
+  silhouetteDetectionMultiplier: 1.8
+  glareBlindnessDistanceReduction: 0.3
+  targetPlayer: {fileID: 0}
+  currentState: 0
+  suspicionMeter: 0
+  suspicionRate: 0.8
+  cooldownRate: 0.35
+  hearingMultiplier: 1
+  searchWaitTime: 4
+  wallSoundOcclusionFactor: 0.35
+  radioBroadcastRadius: 25
+  tacticalFlankOffset: 0
+  investigationStage: 0
+  sensorTickInterval: 0.066
+  spatialSleepDistance: 35
+  sleepTickInterval: 0.5
+  dynamicLoadDecimationMultiplier: 1
 --- !u!1 &952275626
 GameObject:
   m_ObjectHideFlags: 0
@@ -564,6 +822,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &1006479493
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1006479495}
+  - component: {fileID: 1006479494}
+  m_Layer: 0
+  m_Name: Shattered Glass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1006479494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006479493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f849a21b3d54029b9e14a78c130d7b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceZone
+  zoneName: Shattered Glass
+  surfaceType: 3
+  zoneCenter: {x: -4, y: 0, z: 2}
+  zoneSize: {x: 4, y: 1, z: 4}
+--- !u!4 &1006479495
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006479493}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4, y: 0, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1137303409
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,6 +882,7 @@ GameObject:
   - component: {fileID: 1137303412}
   - component: {fileID: 1137303411}
   - component: {fileID: 1137303410}
+  - component: {fileID: 1137303414}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -608,7 +915,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ae48e7497bc4dfb4abac8fc59ff1bba6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -676,6 +983,190 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1137303414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137303409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b7d903f8e6c429bbd1e2f4a9821d3ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointTrigger
+  checkpointName: Chongjin Sector 4 Gate
+  requiresPass: 1
+  playerHasPass: 0
+  alarmTriggered: 0
+  interactionDistance: 3.5
+  canBribe: 1
+  bribeRiceCost: 2
+  bribed: 0
+  isInterrogating: 0
+  interrogationTimer: 0
+  interrogationGracePeriod: 3
+  interrogationDialogue: 
+  checkpointGuard: {fileID: 1384683236}
+  sirenBroadcastRadius: 35
+--- !u!1 &1384683235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1384683240}
+  - component: {fileID: 1384683239}
+  - component: {fileID: 1384683238}
+  - component: {fileID: 1384683237}
+  - component: {fileID: 1384683236}
+  m_Layer: 0
+  m_Name: Checkpoint Guard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1384683236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384683235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 998f4153664e92d4399c126b93bdf2d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatrolMover
+  pointA: {x: 18, y: 1, z: -3}
+  pointB: {x: 18, y: 1, z: 3}
+  speed: 2.5
+  investigateSpeed: 3.5
+  chaseSpeed: 4.5
+  viewDistance: 12
+  baseViewDistance: 12
+  viewAngle: 70
+  isFlashlightActive: 0
+  hasDenseFog: 1
+  fogExtinctionDistanceReduction: 0.166
+  flashlightSweepAngle: 45
+  flashlightSweepSpeed: 2.5
+  flashlightRange: 10
+  flashlightAngle: 50
+  searchlightAlertMultiplier: 2.5
+  silhouetteDetectionMultiplier: 1.8
+  glareBlindnessDistanceReduction: 0.3
+  targetPlayer: {fileID: 0}
+  currentState: 0
+  suspicionMeter: 0
+  suspicionRate: 0.8
+  cooldownRate: 0.35
+  hearingMultiplier: 1
+  searchWaitTime: 4
+  wallSoundOcclusionFactor: 0.35
+  radioBroadcastRadius: 25
+  tacticalFlankOffset: 0
+  investigationStage: 0
+  sensorTickInterval: 0.066
+  spatialSleepDistance: 35
+  sleepTickInterval: 0.5
+  dynamicLoadDecimationMultiplier: 1
+--- !u!23 &1384683237
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384683235}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 1b4ffa15e5b8918419a1b4f1d825a9e3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 1
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1384683238
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384683235}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!33 &1384683239
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384683235}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1384683240
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384683235}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 18, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1475365785
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,6 +1179,7 @@ GameObject:
   - component: {fileID: 1475365788}
   - component: {fileID: 1475365787}
   - component: {fileID: 1475365786}
+  - component: {fileID: 1475365790}
   m_Layer: 0
   m_Name: Safehouse
   m_TagString: Untagged
@@ -720,7 +1212,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 0cecd14b0a4bc144996701d017fc5822, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -788,6 +1280,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1475365790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1475365785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c91e2b47f6341dca0e8b15d2a94f387, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SafehouseTrigger
+  safehouseName: Chongjin Safehouse
+  triggerRadius: 3
+  victoryTriggered: 0
 --- !u!1 &1653317154
 GameObject:
   m_ObjectHideFlags: 0
@@ -834,7 +1341,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a32a2af68c9f67e4794f6cd58b5d15ef, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -926,8 +1433,34 @@ MonoBehaviour:
   staminaRecoverRate: 12
   riceCount: 3
   medicineCount: 1
+  hotTeaCount: 2
+  bottleCount: 2
   hasForgedPapers: 1
+  hasWireCutters: 1
+  wireCutterDurability: 2
+  hasCutPerimeterFence: 0
+  isSheltered: 0
+  currentShelterName: Exposed (Curfew Alley)
+  currentLightExposure: 0.15
+  isShivering: 0
+  isStarving: 0
+  isExhausted: 0
+  exhaustionCooldown: 0
+  hasThermalBreathPuff: 0
+  breathPuffTimer: 0
+  breathVaporDiameter: 0
+  breathVaporAlpha: 0
+  isGameOver: 0
+  isGameWon: 0
+  gameOverReason: 
+  missionTimer: 0
+  extractionRoute: Checkpoint Transit Gate
   showDebugHUD: 1
+  rollingFPS: 60
+  isLowSpecSafeguardActive: 0
+  envCheckInterval: 0.1
+  activeContextualPrompt: 
+  windAmbienceVolume: 0.35
 --- !u!114 &1653317160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -940,11 +1473,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 921358509022f9e40a9bc7c3425f484c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMove
-  speed: 8
+  proneSpeed: 1.5
+  crouchSpeed: 3.5
+  walkSpeed: 6
+  sprintSpeed: 9.5
+  proneNoise: 0.5
+  crouchNoise: 2
+  walkNoise: 5
+  sprintNoise: 12
+  currentStance: 2
+  currentSurface: 1
+  surfaceNoiseMultiplier: 1
+  whistleNoiseRadius: 20
+  whistleDuration: 1
+  whistleCooldown: 3
+  whistleTimer: 0
+  whistleCooldownTimer: 0
+  throwDistance: 9
+  throwNoiseRadius: 14
+  throwCooldown: 2
   minX: -28
   maxX: 28
   minZ: -9
   maxZ: 9
+  footstepTimer: 0
 --- !u!1 &1865738069
 GameObject:
   m_ObjectHideFlags: 0
@@ -989,7 +1541,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: d7fb462b113583548b25a08789f3d111, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1058,6 +1610,122 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2066756504
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2066756506}
+  - component: {fileID: 2066756505}
+  m_Layer: 0
+  m_Name: Alley Burn Barrel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2066756505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066756504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e5f39d2c14041b6bf88d7211e29f044, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelterZone
+  zoneName: Alley Burn Barrel
+  radius: 3.5
+  warmingRate: 8
+  providesConcealment: 1
+  playerTransform: {fileID: 0}
+--- !u!4 &2066756506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2066756504}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12, y: 1, z: 4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2117200448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2117200450}
+  - component: {fileID: 2117200449}
+  m_Layer: 0
+  m_Name: Alley Streetlamp A
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2117200449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117200448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightExposureZone
+  zoneName: Alley Streetlamp A
+  radius: 5
+  baseRadius: 5
+  alertFocusRadiusMultiplier: 1.4
+  innerCoreRatio: 0.45
+  hasDenseFog: 1
+  fogScatteringFactor: 0.85
+  shadowCullingDistance: 22
+  isSweepingSpotlight: 0
+  sweepRangeX: 8
+  sweepSpeed: 1.2
+  baseSweepSpeed: 1.2
+  motorMechanicalJitter: 0.25
+  focusLingerTimer: 0
+  isAcquiringTarget: 0
+  acquisitionWarningTimer: 0
+  isFlickering: 0
+  flickerTimer: 0
+  baseExposureLevel: 0.5
+  sweepDirection: 1
+  sweepDecelerationTimer: 0
+  exposureLevel: 0.75
+  playerTransform: {fileID: 0}
+--- !u!4 &2117200450
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117200448}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8, y: 3, z: -2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1070,3 +1738,10 @@ SceneRoots:
   - {fileID: 695196100}
   - {fileID: 1137303413}
   - {fileID: 1475365789}
+  - {fileID: 1384683240}
+  - {fileID: 677305477}
+  - {fileID: 2117200450}
+  - {fileID: 535716331}
+  - {fileID: 2066756506}
+  - {fileID: 1006479495}
+  - {fileID: 680081140}
