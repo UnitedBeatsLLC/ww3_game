@@ -10,10 +10,10 @@ fast, pack-hunting zombies that scream-summon the horde the moment they sense
 you. Civilization fell, but it did not die: the **Resistance** fights on, and the
 old world's police survive underground as the **Underground Police**, still
 manning checkpoints — still taking bribes. You are **Ethan**, an ordinary man
-who refused to end. With your partner **Rogan**, you are the superhero an
+who refused to end. With your partner **Logan**, you are the superhero an
 ordinary person can be.
 
-The infected **Miller family** — dad **Kyle**, mom **Augusty** — fight beside the
+The infected **Miller family** — dad **Kyle**, mom **Agathi** — fight beside the
 Resistance even as the infection runs in their veins. When Kyle is hit by a
 **special Alpha zombie**, the doctors give him days. Saving him takes three
 things: **the Blue Serum, the Z-Core, and the Black Bag.** This is the Miller
@@ -35,11 +35,11 @@ seen is how the horde learns where you are.
 ## Cast
 - **Ethan** — playable hero. Ex-courier, knows every alley. The ordinary
   superhero: no powers, just nerve.
-- **Rogan** — Ethan's partner, ex-nurse. Guides via radio in Act 1; second
+- **Logan** — Ethan's partner, ex-nurse. Guides via radio in Act 1; second
   playable route-giver in Act 2 (medic kit, crafting).
 - **Kyle Miller** — dad, infected by the Alpha's special strike. Degrading but
   lucid; the reason for the Protocol.
-- **Augusty Miller** — mom, immune-carrier; keeps the family and the Resistance
+- **Agathi Miller** (pronounced *agathee*) — mom, immune-carrier; keeps the family and the Resistance
   lab running. The steel in the story.
 - **The Alpha** — the special zombie that hit Kyle. Its Z-Core carries the
   neutralizing antibody the Serum needs.
@@ -66,7 +66,7 @@ each route is a replayable stealth chapter with its own fail state.
   checkpoint (tribute/papers/bribe) — and reaches the Resistance Hideout.
   Win = knock twice. Lose = scream-alert + the horde takes you.
 - **Act 2 — The Miller Protocol:** the three routes (Serum / Z-Core / Black
-  Bag), Rogan radio support, Kyle's condition as the global clock.
+  Bag), Logan radio support, Kyle's condition as the global clock.
 - **Act 3 — The Last Bridge:** the horde converges on the hideout; get Kyle
   across the river bridge. Endings: **Alone** (Ethan runs light) / **Together**
   (carry Kyle — slower, the true ending) / **Taken** (the horde wins).

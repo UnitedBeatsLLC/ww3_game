@@ -1,7 +1,7 @@
 # TODO — granular short-term tasks (v1.2.0)
 
 ## Verified working (keep green)
-- [x] Zombie fiction pivot (v1.2.0): story bible v0.2 — Ethan/Rogan, Miller family, Miller Protocol (Blue Serum / Z-Core / Black Bag), Underground Police + Resistance
+- [x] Zombie fiction pivot (v1.2.0): story bible v0.2 — Ethan/Logan, Miller family, Miller Protocol (Blue Serum / Z-Core / Black Bag), Underground Police + Resistance
 - [x] Esc pause menu (v1.2.0): timeScale + IMGUI overlay + `IsPaused` input gate + auto-restore
 - [x] Zombie look pass (v1.2.0): green fog, glow-eyes zombie guards, emissive fire, moonlight, dead sky
 - [x] Headless-editor ops fix (v1.2.0): `runInBackground` for hidden playmode automation
@@ -117,7 +117,7 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Act 2 scaffold: three-route structure (Blue Serum / Z-Core / Black Bag) + Rogan radio NPC + Kyle infection clock
+- [ ] Act 2 scaffold: three-route structure (Blue Serum / Z-Core / Black Bag) + Logan radio NPC + Kyle infection clock
 - [ ] Horde scream-alert pass: rename/re-tune `PatrolMover` radio convergence as zombie pack-scream (fiction fit)
 - [ ] Hand-playtest `builds/WW3_Act1.exe` on the HD 520: confirm 30fps+ Very Low, retry <3s, audio sanity
 - [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text

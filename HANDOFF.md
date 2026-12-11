@@ -43,8 +43,8 @@
 >
 > **Addendum 2026-12-08 (v1.2.0/v1.2.1)** — fiction pivot + pause + zombie look:
 > 1. **THE MILLER PROTOCOL** fiction pivot (story bible `docs/GAME_DESIGN.md`
->    v0.2): hyper-reactive zombie game. Ethan (playable) & Rogan vs the zombie
->    race; infected Miller family (dad Kyle, mom Augusty) fight with the
+>    v0.2): hyper-reactive zombie game. Ethan (playable) & Logan vs the zombie
+>    race; infected Miller family (dad Kyle, mom Agathi) fight with the
 >    Resistance; the **Underground Police** (old-world precinct, bribe/tribute
 >    faction) run the checkpoints. **The three things that save Kyle** (decided
 >    by the AI per the brief): **Blue Serum** (Resistance route), **Z-Core**

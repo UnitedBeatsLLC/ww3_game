@@ -1,9 +1,9 @@
 # THE MILLER PROTOCOL — hyper-reactive zombie survival
 
 The world fell to the **hyper-reactive zombie race** in 72 hours. You are
-**Ethan** — an ordinary man who refused to end — with **Rogan** at your back,
+**Ethan** — an ordinary man who refused to end — with **Logan** at your back,
 the Resistance's radio in your ear, and the infected **Miller family** (dad
-**Kyle**, mom **Augusty**) to protect. Kyle was hit by a special Alpha zombie
+**Kyle**, mom **Agathi**) to protect. Kyle was hit by a special Alpha zombie
 and has days to live. Saving him takes three things — **the Blue Serum, the
 Z-Core, and the Black Bag** — one from the Resistance, one from the Alpha
 itself, one bought from the corrupt **Underground Police** who still run the

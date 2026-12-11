@@ -5,8 +5,8 @@
 ## Ultimate goal
 Ship a complete low-spec stealth-survival game about **winning the fight for
 civilization** against the hyper-reactive zombie race — not with superpowers,
-but with ordinary people who refuse to end. Play as **Ethan** (with **Rogan**
-at your back), protect the infected **Miller family** (Kyle, Augusty), and
+but with ordinary people who refuse to end. Play as **Ethan** (with **Logan**
+at your back), protect the infected **Miller family** (Kyle, Agathi), and
 complete **the Miller Protocol**: the three things — **Blue Serum, Z-Core,
 Black Bag** — that can save Kyle and maybe humanity's last chance. Reach the
 ending in under 72 in-game hours through stealth, survival management, and
@@ -25,7 +25,7 @@ branching choices. Must run at 30fps+ on Intel HD 520 (1280x720, Very Low).
 
 ## Why this game exists
 It is a family story at the end of the world: a dad struck by a special zombie,
-a mom who holds the line, two ordinary "superheroes" (Ethan and Rogan — the
+a mom who holds the line, two ordinary "superheroes" (Ethan and Logan — the
 kind any reader's kid could imagine being), and a civilization that still has
 underground police, resistance radio, and people who trade last rations for a
 favor. The three-part cure is the game's spine: three factions, three routes,

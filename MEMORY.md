@@ -72,7 +72,7 @@
   before `component_add` sees the type (execute_code compiles against core
   Unity assemblies only — use AppDomain reflection to reach Assembly-CSharp).
 - **Fiction pivot (v1.2.0): the game is THE MILLER PROTOCOL**, a hyper-reactive
-  zombie survival (Ethan & Rogan vs the zombie race; Miller family Kyle/Augusty;
+  zombie survival (Ethan & Logan vs the zombie race; Miller family Kyle/Agathi;
   Underground Police = bribe faction; Resistance = hideout). The Miller
   Protocol = Blue Serum + Z-Core + Black Bag (one per Act 2 route). See
   `docs/GAME_DESIGN.md` v0.2. Old "WW3/North Korea" fiction is superseded.

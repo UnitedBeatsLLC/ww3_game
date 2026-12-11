@@ -4,8 +4,8 @@ All notable changes. Single version source: [VERSION.md](VERSION.md).
 
 ## 1.2.0 — 2026-12-08 — THE MILLER PROTOCOL: zombie fiction pivot + Esc pause + zombie look
 - **Fiction pivot (v0.2 story bible)**: the game is now a hyper-reactive zombie
-  survival — Ethan & Rogan (ordinary superheroes) vs the zombie race, with the
-  infected Miller family (Kyle, Augusty), the Resistance, and the Underground
+  survival — Ethan & Logan (ordinary superheroes) vs the zombie race, with the
+  infected Miller family (Kyle, Agathi), the Resistance, and the Underground
   Police (bribe faction). **The Miller Protocol** = the three things that save
   Kyle, decided here: **Blue Serum** (Resistance route), **Z-Core** (Alpha hunt
   route), **Black Bag** (Underground Police bribe route) — one per faction/loop,
