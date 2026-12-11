@@ -1,13 +1,17 @@
-# build-player.ps1 — one-command headless Windows player build (no editor window)
+# build-player.ps1 - one-command headless Windows player build (no editor window)
 #
 # Usage (from repo root):
 #   powershell -ExecutionPolicy Bypass -File scripts\build-player.ps1
 #
 # What it does:
 #   1. Launches Unity 6000.6.7f1 in -batchmode (invisible, background)
-#   2. Runs Assets/Editor/BuildScript.Build (dev build, Act1_Starter scene)
+#   2. Runs Assets/Editor/BuildScript.Build (dev build, Act 1 + Act 2 scenes)
 #   3. Streams progress from the log; exits non-zero on build failure
 # Output: builds\WW3_Act1.exe (gitignored)
+#
+# NOTE: keep this file ASCII-only. PowerShell 5.1 reads BOM-less scripts as
+# ANSI/cp1252 where UTF-8 em-dash bytes contain a quote char (0x94) and
+# break string parsing.
 
 $ErrorActionPreference = 'Stop'
 
@@ -33,16 +37,16 @@ while (-not $p.HasExited) {
     Start-Sleep -Seconds 15
     if (Test-Path $Log) {
         $tail = Get-Content $Log -Tail 2 -ErrorAction SilentlyContinue
-        if ($tail) { Write-Host "  ... $($tail[-1])" -ForegroundColor DarkGray }
+        if ($tail) { Write-Host ("  ... " + $tail[-1]) -ForegroundColor DarkGray }
     }
 }
 
 if ($p.ExitCode -ne 0) {
-    Write-Host "BUILD FAILED (exit $($p.ExitCode)) — see $Log" -ForegroundColor Red
+    Write-Host ("BUILD FAILED (exit " + $p.ExitCode + ") - see " + $Log) -ForegroundColor Red
     exit $p.ExitCode
 }
 
 $exe = Join-Path $Builds 'WW3_Act1.exe'
-if (-not (Test-Path $exe)) { Write-Host "Build reported success but $exe missing" -ForegroundColor Red; exit 1 }
-Write-Host "BUILD OK -> $exe" -ForegroundColor Green
+if (-not (Test-Path $exe)) { Write-Host ("Build reported success but " + $exe + " missing") -ForegroundColor Red; exit 1 }
+Write-Host ("BUILD OK -> " + $exe) -ForegroundColor Green
 exit 0

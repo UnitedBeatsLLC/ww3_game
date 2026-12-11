@@ -12,7 +12,7 @@ public static class BuildScript
 {
     public static void Build()
     {
-        string[] scenes = { "Assets/Act1_Starter.unity" };
+        string[] scenes = { "Assets/Act1_Starter.unity", "Assets/Act2_Protocol.unity" };
         string output = System.IO.Path.GetFullPath(
             System.IO.Path.Combine(Application.dataPath, "..", "..", "builds", "WW3_Act1.exe"));
 

@@ -1,6 +1,8 @@
-# TODO — granular short-term tasks (v1.2.0)
+# TODO — granular short-term tasks (v1.3.0)
 
 ## Verified working (keep green)
+- [x] Act 2 scaffold (v1.3.0): `MillerProtocol` + `ProtocolPickup` + `LoganRadio` + `Act2_Protocol.unity` (3 routes, infection clock, delivery win, fail state) — loop verified via MCP
+- [x] Character names corrected (v1.2.2): Logan & Agathi (agathee)
 - [x] Zombie fiction pivot (v1.2.0): story bible v0.2 — Ethan/Logan, Miller family, Miller Protocol (Blue Serum / Z-Core / Black Bag), Underground Police + Resistance
 - [x] Esc pause menu (v1.2.0): timeScale + IMGUI overlay + `IsPaused` input gate + auto-restore
 - [x] Zombie look pass (v1.2.0): green fog, glow-eyes zombie guards, emissive fire, moonlight, dead sky
@@ -117,11 +119,14 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Act 2 scaffold: three-route structure (Blue Serum / Z-Core / Black Bag) + Logan radio NPC + Kyle infection clock
-- [ ] Horde scream-alert pass: rename/re-tune `PatrolMover` radio convergence as zombie pack-scream (fiction fit)
-- [ ] Hand-playtest `builds/WW3_Act1.exe` on the HD 520: confirm 30fps+ Very Low, retry <3s, audio sanity
+- [ ] Act 2 balance: route difficulty curves (Alpha nest timing, police post patrol), infection clock tuning, pickup placement pass
 - [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text
+- [ ] Zombie scream-alert polish: re-tune `PatrolMover` radio convergence as pack-scream fiction
+- [ ] Hand-playtest `builds/WW3_Act1.exe` (now Act 1 + Act 2) on the HD 520: 30fps+, feel, audio
 - [ ] Act 3 outline: The Last Bridge + Alone/Taken/Together endings in `docs/GAME_DESIGN.md`
+
+### Done recently (moved up from Next)
+- [x] Act 2 scaffold: three routes + Logan radio + Kyle infection clock + delivery win — shipped v1.3.0
 
 ### Done recently (moved up from Next)
 - [x] **Esc pause menu** (GDD controls + M4) — shipped v1.2.0

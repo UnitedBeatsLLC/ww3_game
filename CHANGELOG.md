@@ -2,6 +2,31 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.3.0 — 2026-12-08 — Act 2 scaffold: THE MILLER PROTOCOL mission layer
+- **Act 2 playable scaffold** (`Assets/Act2_Protocol.unity` + `Assets/Act2/`):
+  - `MillerProtocol.cs` — mission manager: the three things (Blue Serum / Z-Core /
+    Black Bag), Kyle's infection clock (20 min default), delivery-to-Kyle win
+    check, protocol HUD panel (right side), fail state "KYLE TURNED BEFORE THE
+    PROTOCOL COMPLETED".
+  - `ProtocolPickup.cs` — distance pickups for the three items (pause- and
+    game-over-gated, zero-sqrt).
+  - `LoganRadio.cs` — Logan's radio guidance: bottom-center IMGUI toast with
+    fade; per-pickup narrative lines + briefing.
+  - Scene: 60x20 street, 3 zombie packs (incl. the Alpha guarding the Z-Core
+    nest), Underground Police Post (Black Bag route), Resistance corner (Blue
+    Serum), Kyle's hideout (delivery). Same zombie mood settings as Act 1.
+- **Verified end-to-end via MCP playmode teleports**: all three pickups + radio
+  lines + infection clock tick; the Alpha nest is lethal by design (grab-and-
+  run); with the nest cleared, delivery triggers "THE MILLER PROTOCOL COMPLETE
+  - Kyle stabilized" + the victory overlay. Death-before-delivery fails the run.
+- **Builds now include both acts** (`BuildScript.Build` scenes list); verified
+  with the headless `scripts/build-player.ps1` wrapper (ASCII-only fix: PS 5.1
+  reads BOM-less .ps1 as ANSI where UTF-8 em-dash bytes break strings).
+
+## 1.2.2 — 2026-12-08 — Character name corrections: Logan & Agathi (agathee)
+- Owner correction across all fiction docs: **Logan** (was Rogan) and **Agathi**
+  (was Augusty; pronounced agathee). Kyle and Ethan unchanged.
+
 ## 1.2.0 — 2026-12-08 — THE MILLER PROTOCOL: zombie fiction pivot + Esc pause + zombie look
 - **Fiction pivot (v0.2 story bible)**: the game is now a hyper-reactive zombie
   survival — Ethan & Logan (ordinary superheroes) vs the zombie race, with the
