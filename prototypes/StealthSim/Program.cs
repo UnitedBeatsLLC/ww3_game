@@ -1957,8 +1957,16 @@ namespace WW3.StealthSim
             Assert(penumbraFalloffWorking, "Searchlight projects smooth penumbra falloff rewarding edge-skirting stealth");
 
             // Test 42: GC allocation mitigation and high-frequency sub-millisecond stepping
+            // Warmup first so JIT/GC settle; measure thread-allocated bytes (immune to
+            // background GC on shared dual-core boxes) with TotalMilliseconds precision.
             var simGC = new SimulationWorld();
-            long initialMemory = GC.GetTotalMemory(true);
+            for (int i = 0; i < 200; i++)
+            {
+                simGC.Step(0.016, new Vec2(0.5, 0.2));
+            }
+
+            GC.Collect();
+            long allocBefore = GC.GetAllocatedBytesForCurrentThread();
             var swGC = System.Diagnostics.Stopwatch.StartNew();
 
             for (int i = 0; i < 1000; i++)
@@ -1967,9 +1975,8 @@ namespace WW3.StealthSim
             }
 
             swGC.Stop();
-            long finalMemory = GC.GetTotalMemory(false);
-            long allocatedBytes = Math.Max(0, finalMemory - initialMemory);
-            double avgMsPerStep = (double)swGC.ElapsedMilliseconds / 1000.0;
+            long allocatedBytes = GC.GetAllocatedBytesForCurrentThread() - allocBefore;
+            double avgMsPerStep = swGC.Elapsed.TotalMilliseconds / 1000.0;
 
             bool subMillisecondSpeed = avgMsPerStep < 0.10; // Well under 0.1ms per tick
             bool memoryControlled = allocatedBytes < 250000; // Minimal allocation footprint

@@ -109,7 +109,9 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` (checkpoint/safehouse triggers, searchlight + lamps, checkpoint guard, shelter, surfaces)
+- [x] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` — file-only done 2026-12-21 in `unity-project/` (CheckpointTrigger + SafehouseTrigger + 3x LightExposureZone + checkpoint guard + ShelterZone + 2x SurfaceZone); live editor playtest still pending
+- [x] Scope decided 2026-12-21: `unity-test/` stays starter-only (MCP round-trip testbed); canonical SS1-6 lives in `unity-project/` only
+- [x] Miller-fiction `TitleScreen.cs` verified in both projects (Ethan / Resistance Hideout) — no rework remains
 - [ ] Install the Unity **editor** (run `scripts\install-unity.ps1` from an elevated PowerShell; needs ~10 GB free)
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
 - [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
@@ -120,3 +122,39 @@
 - [ ] Re-run `python scripts/run_checks.py` after any submodule pull (use `python`, not `python3`)
 - [ ] Rebuild Godot MCP TS after pulling `Coding-Solo.godot-mcp`: `npm install && npm run build` (then `git checkout -- package-lock.json`)
 - [ ] Keep version bumps in `VERSION.md` + `CHANGELOG.md` + `dashboard.html`, reference in commit msg
+
+## Cycle 2026-12-21 — static audit (shell down, no live runs)
+- [ ] P0: shell sandbox blocked (`windows_elevated setup_required`) — no git fetch/pull, no `run_checks.py`, no StealthSim, no Edge CDP drive, no QA crawl; needs Robert/host fix before commit/push or deploys
+- [ ] P0: finish `Act1_Starter.unity` wiring SS1-6 per `unity-project/SCENE_WIRING.md` (verified missing: CheckpointTrigger/SafehouseTrigger/LightExposureZone/ShelterZone/SurfaceZone not in scene)
+- [ ] P0: install Unity editor elevated + confirm 30fps+ Very Low play (blocks S1/S2/S4)
+- [ ] P1: dashboard parity done 2026-12-21 (`python` not `python3`, fleet 24 not 23) — left uncommitted, needs `run_checks.py` green before commit
+- [ ] P1: Muse.ai thread for ww3_game not located (only generic https://muse.ai/ tab in `:9222/json/list`); no multi-model debate posted — advisory only, needs Robert decision before irreversible steps
+- [ ] P2: URP activation + MCP-driven `package_add` script, perf lock proof, M3/M4 scope, submodule diet, CC0/LFS art vendor (13 models, 8 concepts — none exist yet)
+
+## Cycle 2026-12-21 — file-only wiring pass (shell down, no live runs)
+- [x] `unity-project/Assets/Act1_Starter.unity` SS1-6 wired file-only: CheckpointTrigger (3.5m, 3.0s grace, guard-linked) + SafehouseTrigger (r3.0) + checkpoint guard PatrolMover (18,1,0; 12m/70deg) + searchlight (0,8,0 r6 sweep) + 2 lamps + burn-barrel shelter (r3.5) + glass/grate surfaces; SceneRoots updated; GUIDs match `*.meta`
+- [ ] P0: shell sandbox still blocked (`windows_elevated setup_required`) — no `run_checks.py`, StealthSim, git, Unity editor, Edge CDP crawl, commit/push, or deploys; live playtest + checks stay with Robert/host
+- [ ] P1: `unity-test/` scene not mirrored; Muse.ai ww3 thread still absent (generic `https://muse.ai/` only) — no debate posted, advisory only
+- [ ] P2: URP/MCP script, 30fps lock proof, M3/M4, art vendor (13 models, 8 concepts — none exist)
+
+## Cycle 2026-12-21 — scene re-verify (file-only, shell down)
+- [x] Re-verified `unity-project/Assets/Act1_Starter.unity` SS1-6 in-scene this pass: 3x PatrolMover + CheckpointTrigger + SafehouseTrigger + 3x LightExposureZone + ShelterZone + 2x SurfaceZone + SurvivalSystem/PlayerMove (search hit, no editor run)
+- [ ] P0: live editor playtest still pending (ghost <5min, retry <3s, 30fps Very Low); no commit/push, no deploys
+
+## Cycle 2026-12-21 — direction engine resolution (file-only, shell down)
+- [x] Engine conflict resolved: Unity 6 URP canonical per `docs/ENGINE_DECISION.md` + VISION + `direction.md` §engine; three.js scout recommendation rejected for this repo (online-only, no repo read, conflicts with low-spec URP + StealthSim + SS1-6 stack) — recorded, no code changed
+- [ ] P0: direction wave single-source (1/6 scouts; UX/art waves missing) — needs fresh UX/art pass after shell restore before stage gates
+- [ ] P0: shell sandbox still `windows_elevated setup_required`; Edge `:9222` fetch needs approval in headless run — no crawl, no Muse.ai debate, no commit/push, no deploys
+
+## Cycle 2026-12-21 — loop 29m live pass (shell restored, checks green, git locked)
+- [x] Verified live: StealthSim 77/77 PASS; `python scripts/run_checks.py` exit 0 (Godot G1 bridge built, `build/index.js` present; tray/scene/dashboard green; Godot engine skip + Unreal R8 timeout are documented non-blocking notes)
+- [ ] P0: git index locked (`workspace/.git/modules/ww3_game/index.lock`, live git PIDs) — no stash/merge/commit/push or package-lock revert this pass; lock left alone per safety rules, needs lock owner (likely another fleet loop) before fast-forward to `origin/main` (behind 14, origin at 1.3.0)
+- [ ] P0: after lock clears — fast-forward to `origin/main`, re-apply dashboard `python` fix (origin 1.3.0 dashboard still shows `python3`), revert bridge `package-lock.json`, drop local `PauseMenu.cs` copies (origin v1.2.0 canonical), rework `TitleScreen.cs` to Miller Protocol fiction, re-direction `direction.md`/stages (stale pre-pivot), then commit/push
+- [ ] P1: no ww3_game Muse.ai thread in Edge `:9222` (generic `https://muse.ai/` page only) — no debate posted, advisory only; no CDP crawl (no project target, no editor/server running); no deploys attempted
+- [ ] P2: Unity editor + Act 1/Act 2 playtest (ghost win <5min, retry <3s), 30fps Very Low lock, URP/build verification — needs editor host with disk; fleet `*.STAGING.md` + `report.md` stay untracked (not deliverables)
+
+## Cycle 2026-12-21 — /loop live pass (shell restored via approval, VERSION stays 1.0.7)
+- [x] De-flaked StealthSim Test 42 perf probe (`prototypes/StealthSim/Program.cs`): 200-step warmup + `GetAllocatedBytesForCurrentThread` + `TotalMilliseconds`; was 76/77 flaky under shared dual-core load, now 6/6 sweeps 77/77 (thresholds unchanged)
+- [x] `python scripts/run_checks.py` green (docs + dashboard v1.0.7/46 tooltips + scene integrity + Godot G1 handshake; Godot engine skip + Unreal R8 timeout are documented non-blocking notes); all 24 submodules initialized; bridge `package-lock.json` mutation reverted
+- [ ] P0: `git add/commit` blocked — index.lock held by another live process (likely a sibling fleet loop); lock left alone per safety rules, fix stays on disk uncommitted; origin fetch confirms local `main` behind `origin/main` by 14 (v1.0.8 wiring+URP+build, v1.2.0 Miller zombie pivot, v1.3.0 Act2 scaffold, builder-prompt docs) — merge/push decision + editor verification stay with Robert/host
+- [ ] P1: no ww3_game Muse.ai thread in Edge `:9222` (generic `https://muse.ai/` tab only) — no debate posted, advisory only; no CDP crawl (static dashboard, no editor/server running); dashboard file-verified (v1.0.7 title/badge/footer, no `python3`, only intentional `localhost:7890` bridge-port tooltip)

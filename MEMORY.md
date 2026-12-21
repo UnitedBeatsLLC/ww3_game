@@ -41,8 +41,5 @@
   `GODOT_PATH` points at `Godot_v4.3-stable_win64_console.exe`. The `godot-test`
   scene runs headless (exit 0) and the Coding-Solo MCP bridge resolves it via
   `GODOT_PATH` (`get_godot_version` → `4.3.stable`).
-- `Act1_Starter.unity` is a starter scene (player + 2 patrols + camera/light/
-  ground). The checkpoint/safehouse/searchlight/shelter/surface systems are
-  scripted + StealthSim-tested but not yet placed in the scene — see
-  `unity-project/SCENE_WIRING.md` for the exact wiring. v1.0.6 removed a
-  duplicate `PatrolMover` on `Patrol_02` and added the `Player` tag.
+- `unity-project/Assets/Act1_Starter.unity` is wired file-only 2026-12-21 (3x `PatrolMover`, `CheckpointTrigger`, `SafehouseTrigger`, 3x `LightExposureZone`, `ShelterZone`, 2x `SurfaceZone` per `unity-project/SCENE_WIRING.md`; all script GUIDs verified against `*.cs.meta`). Live editor playtest still blocked (shell sandbox down). `unity-test/` scene left untouched pending testbed-scope decision.
+- StealthSim Test 42 (GC/sub-ms perf probe) is timing-sensitive on shared dual-core boxes: keep the 200-step warmup + `GC.GetAllocatedBytesForCurrentThread` + `TotalMilliseconds` form (thresholds unchanged: <0.10ms/step, <250KB). `GC.GetTotalMemory(false)` deltas flake under background GC — never use them for per-test allocation asserts.
