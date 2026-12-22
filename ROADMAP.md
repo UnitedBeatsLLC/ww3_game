@@ -116,3 +116,9 @@
 ## M5 — Release
 - Itch.io private Windows x64 playtest build; public demo after stability.
 - Godot Compatibility fallback only if Unity path blocks on this laptop.
+
+## Portfolio tiers + gaps (2026-12-22 file-only, VERSION 1.3.0)
+- Tier 1 (core): `unity-project/` Act 1 SS1-6 + CameraFollow/PauseMenu/Title + Act 2 scaffold, `prototypes/StealthSim`, `dashboard.html` v1.3.0, `scripts/` — majority of build/debug/ship effort.
+- Tier 2 (supporting): `unity-test/` MCP testbed, `godot-test/` + G1 bridge, docs (`GAME_DESIGN.md` v0.2, `ENGINE_DECISION.md` Unity URP wins) — steady integration/stability work.
+- Tier 3 (long-horizon, never starved): `mcp-servers/` 24 submodules reference-staging only, Unreal research-only, Act 3 Last Bridge beats (GDD only), 13-model CC0 + 8-concept vendor (proposed, none vendored).
+- Open gaps: Act 2 live balance + placement + clock tuning; editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low); `run_checks.py` + StealthSim live re-run; git merge/commit/push — all host-owned until shell + editor return.

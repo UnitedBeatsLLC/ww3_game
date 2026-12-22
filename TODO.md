@@ -130,7 +130,7 @@
 - [x] Act 2 robustness (file-only 2026-12-22): `MillerProtocol` warns on missing `kyleLocation`/delivery config + duplicate-Instance guard; `ProtocolPickup` re-acquires Player; clock aligned to canonical 20 min — needs editor compile + playtest
 - [x] Docs drift fixed (file-only 2026-12-22): `SCENE_WIRING.md` intro now reads wired-COMPLETE v1.0.8 with Miller fiction note — matches COMPLETED header
 - [x] `run_checks.py` `check_doc_links` already covers 6 canonical Act2/Title files file-verified 2026-12-22 (`MillerProtocol.cs`, `ProtocolPickup.cs`, `LoganRadio.cs`, `Act2_Protocol.unity`, `TitleScreen.cs`, `SettingsMenu.cs` — lines 53-58); live `python scripts/run_checks.py` re-run still pending shell
-- [ ] Queue `run_checks.py` `check_scene_integrity` extension (needs shell to verify): extend to cover canonical `unity-project/` Act2 scene (`Assets/Act2_Protocol.unity` delivery/Kyle-link/pickup counts), then re-run green before commit
+- [x] `run_checks.py` `check_scene_integrity` extension verified present file-only 2026-12-22 (`scripts/run_checks.py` lines 172-198: unity-project Act1 CameraFollow/PauseMenu/TitleScreen + Act2 MillerProtocol/LoganRadio + >=3 ProtocolPickup + Kyle ref) — live re-run still pending shell before commit
 
 ### Done recently (moved up from Next)
 - [x] Act 2 scaffold: three routes + Logan radio + Kyle infection clock + delivery win — shipped v1.3.0
@@ -307,3 +307,36 @@
 ## Cycle 2026-12-22 — /loop E2E leg attempt (VERSION 1.3.0)
 - [x] Unity resolution file-verified: 6000.6.7f1 absent all documented paths, no CLI; C: 150.4 GB free (disk OK, elevation is the blocker); HANDOFF synced, no code changed
 - [ ] P0 host: Edge `:9222` retry auto-review-refused (do-not-reroute directive) — no crawl, Muse.ai sweep, or console/network/backend triage; editor playtest + Act 2 tuning need elevated Unity host; no deploys without 2-model pass
+
+## Cycle 2026-12-22 — /loop 29m direction-wave partial (shell down, VERSION 1.3.0, uncommitted)
+- [x] Direction wave ran 6+1: 5/6 children failed `windows_elevated setup_required`, 1 research scout succeeded (parity baseline + WW3 postmortem + CC0/MIT reference repos); synthesis recorded as PARTIAL skeleton only, not ratified direction
+- [x] File-verified init: VISION 1.3.0 Miller Protocol / direction.md v1.3.0 canon / GAME_DESIGN v0.2 / ENGINE_DECISION Unity URP wins / TODO 1.3.0 / DEPLOY / MEMORY consistent; assets/incoming quarantine empty (nothing vendored); .mcp.json default-on only unity-anklebreaker; secrets sweep hit-free (no values, only field-name/policy text)
+- [x] Portfolio tiers hold: Tier 1 unity-project Act1/Act2 + StealthSim + dashboard + run_checks; Tier 2 unity-test + godot-test + docs; Tier 3 mcp-servers 24 submodules reference-staging only
+- [ ] P0 host: shell `windows_elevated setup_required` — no git/submodules/checks/StealthSim/builds/Edge crawl/Muse.ai debate/commit/push/deploys; live UX/art re-pass + editor playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 balance stay with Robert/host
+
+## Cycle 2026-12-22 — /loop 29m autonomous close-out (file-only, VERSION 1.3.0, uncommitted)
+- [x] Gap extraction closed file-only: MillerProtocol fail latch + delivery warnings + 20-min clock; ProtocolPickup re-acquire + sqrMagnitude; LoganRadio pause-gated toast + 8-voice click; TitleScreen single-UI + credits section + hasSave hint; SettingsMenu PlayerPrefs + Very-Low lock — no code changed
+- [x] Route manifest file-only: dashboard 5/5 anchors (`#playables`, `#tray-servers`, `#mcp-fleet`, `#game-systems`, `#scripts-health`); Unity scenes `unity-project/Assets/Act1_Starter.unity` + `unity-project/Assets/Act2_Protocol.unity` + `unity-test/Assets/Act1_Starter.unity`; no sitemap.xml/JS router (static page by design)
+- [x] Edge `:9222/json/list` verified live via fetch: generic Chat-Bobbi tab only, no ww3_game thread — no debate posted, no tabs touched, no crawl driven (needs Robert thread + 2-model pass before external sends)
+- [ ] P0 host: shell `windows_elevated setup_required` — no git/submodules/run_checks/StealthSim/builds/crawl/commit/push/deploys; editor playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 balance stay with Robert/host
+
+## Cycle 2026-12-22 — /loop 29m direction-wave partial + file sync (shell down, VERSION 1.3.0, uncommitted)
+- [x] Direction wave 6+1 partial: 5/6 scouts failed `windows_elevated setup_required`, 1 generic WW3-shooter scout succeeded but REJECTED (conflicts with Miller Protocol canon: direction.md v1.3.0 + VISION 1.3.0 + ENGINE_DECISION Unity URP wins) — no direction ratified, no code changed, fresh UX/art pass still required after shell restore
+- [x] File-verified sync: VERSION 1.3.0 = VISION/ROADMAP/MEMORY/DEPLOY headers + dashboard title; GAME_DESIGN v0.2 + README v1.3.0 consistent; direction.md Miller canon holds; assets/incoming quarantine empty (nothing vendored); secrets sweep hit-free in VISION/MEMORY/ROADMAP/TODO/DEPLOY/docs (0 matches)
+- [x] Tiers hold file-only: Tier 1 unity-project Act1/Act2 + StealthSim + dashboard + scripts; Tier 2 unity-test + godot-test + docs; Tier 3 mcp-servers 24 submodules reference-staging only + Act 3 beats (GDD only) + CC0/concepts absent (proposed)
+- [ ] P0 host: shell `windows_elevated setup_required` (never started, not retried) + Edge `:9222` fetch approval-blocked — no git/submodules/checks/StealthSim/builds/crawl/commit/push/deploys; editor playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 balance + UX/art re-pass stay with Robert/host
+
+## Cycle 2026-12-22 — /loop 29m Tier-1 re-verify (shell down, VERSION 1.3.0, uncommitted)
+- [x] Re-verified Tier-1 file-only: MillerProtocol 20-min clock + duplicate guard + delivery/fail warnings + sqrMagnitude; ProtocolPickup re-acquire + 2.5m sqrMagnitude; LoganRadio toast + pause-frozen timer + 8-voice click; TitleScreen single-UI + credits section + hasSave hint; SettingsMenu PlayerPrefs persistence + Very-Low lock; run_checks.py covers 6 canonical Act2/Title files; README v1.3.0 + GAME_DESIGN v0.2 consistent; dashboard title v1.3.0
+- [ ] P0 host: shell `windows_elevated setup_required` + Edge `:9222` refused — no checks/builds/crawl/commit/push/deploys; editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 live balance stay with Robert/host
+
+## Cycle 2026-12-22 — /loop 29m autonomous file-only (shell + workflow down, VERSION 1.3.0, uncommitted)
+- [x] File-verified: VERSION 1.3.0 = dashboard title/badge/footer + README v1.3.0; VISION/ROADMAP/MEMORY/DEPLOY/GAME_DESIGN v0.2 consistent; unity-project Act2 classes present (MillerProtocol 20f clock + delivery r3, ProtocolPickup r2.5, LoganRadio, TitleScreen, SettingsMenu); ENGINE_DECISION Unity URP wins holds; .gitmodules 24 submodules reference-staging only; secrets sweep hit-free (only BUILDER-PROMPT.md policy wording, no values)
+- [x] Direction wave 6+1 failed same cause (windows_elevated setup_required) — recorded as blocked, ran solo file-only passes instead per gamedev no-subagent fallback; no todo list or game code changed before wave end
+- [ ] P0 host: shell `windows_elevated setup_required` — no git/submodules/run_checks/StealthSim/builds/Edge crawl/Muse.ai debate/commit/push/deploys; editor playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 balance stay with Robert/host
+
+## Cycle 2026-12-22 — /loop 29m file-only re-verify (shell + Edge down, VERSION 1.3.0, uncommitted)
+- [x] Re-verified Tier-1 file-only: MillerProtocol 20-min + duplicate guard + kyleLocation warning; ProtocolPickup r2.5 + Player re-acquire + sqrMagnitude; TitleScreen Miller single-UI; SettingsMenu Very-Low lock + PlayerPrefs persistence; run_checks.py check_scene_integrity already covers canonical Act1/Act2 (TODO queue item closed, live re-run pending)
+- [x] Secrets sweep: 36 pattern hits confined to mcp-servers third-party field names + BUILDER-PROMPT policy wording — no secret values in owned docs/code; .gitignore compliant
+- [x] Edge `:9222/json/list` refused (no listener) — no CDP crawl, no Muse.ai debate, no tabs touched; no commit/push/deploys (checks could not run)
+- [ ] P0 host: restore shell sandbox + start Edge :9222, run `python scripts/run_checks.py` + StealthSim 77/77, editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low), then commit/push
