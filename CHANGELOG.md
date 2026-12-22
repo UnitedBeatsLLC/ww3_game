@@ -2,6 +2,85 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## 1.3.0 — 2026-12-08 — Act 2 scaffold: THE MILLER PROTOCOL mission layer
+- **Act 2 playable scaffold** (`Assets/Act2_Protocol.unity` + `Assets/Act2/`):
+  - `MillerProtocol.cs` — mission manager: the three things (Blue Serum / Z-Core /
+    Black Bag), Kyle's infection clock (20 min default), delivery-to-Kyle win
+    check, protocol HUD panel (right side), fail state "KYLE TURNED BEFORE THE
+    PROTOCOL COMPLETED".
+  - `ProtocolPickup.cs` — distance pickups for the three items (pause- and
+    game-over-gated, zero-sqrt).
+  - `LoganRadio.cs` — Logan's radio guidance: bottom-center IMGUI toast with
+    fade; per-pickup narrative lines + briefing.
+  - Scene: 60x20 street, 3 zombie packs (incl. the Alpha guarding the Z-Core
+    nest), Underground Police Post (Black Bag route), Resistance corner (Blue
+    Serum), Kyle's hideout (delivery). Same zombie mood settings as Act 1.
+- **Verified end-to-end via MCP playmode teleports**: all three pickups + radio
+  lines + infection clock tick; the Alpha nest is lethal by design (grab-and-
+  run); with the nest cleared, delivery triggers "THE MILLER PROTOCOL COMPLETE
+  - Kyle stabilized" + the victory overlay. Death-before-delivery fails the run.
+- **Builds now include both acts** (`BuildScript.Build` scenes list); verified
+  with the headless `scripts/build-player.ps1` wrapper (ASCII-only fix: PS 5.1
+  reads BOM-less .ps1 as ANSI where UTF-8 em-dash bytes break strings).
+
+## 1.2.2 — 2026-12-08 — Character name corrections: Logan & Agathi (agathee)
+- Owner correction across all fiction docs: **Logan** (was Rogan) and **Agathi**
+  (was Augusty; pronounced agathee). Kyle and Ethan unchanged.
+
+## 1.2.0 — 2026-12-08 — THE MILLER PROTOCOL: zombie fiction pivot + Esc pause + zombie look
+- **Fiction pivot (v0.2 story bible)**: the game is now a hyper-reactive zombie
+  survival — Ethan & Logan (ordinary superheroes) vs the zombie race, with the
+  infected Miller family (Kyle, Agathi), the Resistance, and the Underground
+  Police (bribe faction). **The Miller Protocol** = the three things that save
+  Kyle, decided here: **Blue Serum** (Resistance route), **Z-Core** (Alpha hunt
+  route), **Black Bag** (Underground Police bribe route) — one per faction/loop,
+  the spine of Act 2. See `docs/GAME_DESIGN.md` v0.2 + `VISION.md`.
+- **Esc pause menu** (`PauseMenu.cs`): timeScale toggle + IMGUI overlay, static
+  `IsPaused` input gate in `PlayerMove`/`SurvivalSystem` (raw Input leaks under
+  timeScale=0), auto-restore on destroy/reload (last GDD control, M4 done).
+- **Zombie look pass**: green apocalypse fog (exp, 0.022), flat sick ambient,
+  dead skybox + solid camera bg, moon-green directional; zombie-green guards
+  with emissive glow-eyes (both Z faces), desaturated-survivor player material
+  (with faint emission for readability), fake-fire emissive glow at the burn
+  barrel (keeps the 1-realtime-light potato budget).
+- **Fiction re-skin in code/scene**: HUD title, checkpoint = "Underground Police
+  Post 4" ("Tribute or papers"), safehouse = "Resistance Hideout", game-over =
+  "TAKEN BY HYPER-REACTIVE ZOMBIES", `[Esc] Pause` in HUD help.
+- **Ops fix**: hidden editor stalls the playmode loop (frame=1) — set
+  `PlayerSettings.runInBackground` + `Application.runInBackground` for hidden
+  automation sessions.
+- **Governance sync**: `VERSION.md` 1.2.0 + docs + dashboard.
+
+## 1.1.0 — 2026-12-08 — (folded into 1.2.0: pause + zombie visuals landed together)
+
+## 1.0.8 — 2026-12-03 — Act 1 Scene Wiring Complete + URP + First Windows Build
+- **Scene wiring (via AnkleBreaker MCP bridge)**: `Act1_Starter.unity` now contains every
+  system from `SCENE_WIRING.md` — `CheckpointTrigger` (bribe 2 rice, 3s interrogation
+  grace, guard ref), `SafehouseTrigger` (win), `Checkpoint Guard` (`PatrolMover`,
+  duplicated from Patrol_01 with gate waypoints), 3 `LightExposureZone`s (Curfew
+  Searchlight sweeping + 2 streetlamps), `ShelterZone` (Alley Burn Barrel), and 2
+  `SurfaceZone`s (Shattered Glass / Metal Grate). Verified by MCP property readback.
+- **Act 1 loop verified programmatically** (playmode + teleports via MCP): win path
+  (`victoryTriggered`, VICTORY log), checkpoint interrogation (deep-shadow 4.5s grace →
+  shove pushback → siren alarm → radio-alert patrol convergence), capture/lose path
+  (`isGameOver`, `CAPTURED BY CURFEW PATROL`), survival meters ticking. Zero game-code
+  exceptions (one benign editor-internal `SearchDatabase` indexing exception noted).
+- **URP 17.6.0 activated** per `URP_SETUP.md`: `Assets/Settings/UniversalRP-LowQuality.asset`
+  (HDR off, shadows off, MSAA 1x, render scale 0.8) assigned to Graphics + all quality
+  levels; Very Low is level 0; Gamma color space; 1280x720 windowed. Built-in
+  `Default-Material` renderers replaced with URP Lit materials
+  (`Assets/Settings/Materials/`, player=blue, guards=red, checkpoint=amber,
+  safehouse=green, ground=gray).
+- **New `CameraFollow.cs`** — smooth-damped player follow (0,12,-10) offset; the starter
+  had a static camera and the 60m street traverse ran off-frame.
+- **First Windows player build**: `builds/WW3_Act1.exe` (dev build, 166 MB) built via
+  the MCP `unity_build` tool after installing the `windows-il2cpp` module (VS Build
+  Tools 2022 C++ toolchain present). Smoke-run OK. `builds/` added to `.gitignore`.
+- **New `Assets/Editor/BuildScript.cs`** — headless build entry point
+  (`-batchmode -quit -executeMethod BuildScript.Build`) so future builds never open
+  the editor window.
+- **Governance sync**: bumped `VERSION.md` to 1.0.8 and synchronized docs.
+
 ## 1.0.7 — 2026-11-26 — Health Runner Scene Integrity + Godot Engine Checks
 - **`scripts/run_checks.py` (enhanced)**:
   - New `check_scene_integrity()` — verifies the Player tag is set, `TagManager` defines `Player`, `Act1_Starter.unity` has >= 2 `PatrolMover` and the `SurvivalSystem`/`PlayerMove` components (guards against the duplicate-guard regression fixed in v1.0.6).

@@ -1,0 +1,26 @@
+{
+  "memories": [
+    {
+      "id": "c659a467664321c2",
+      "content": "ww3_game v1.0.8 (2026-12-03): Act 1 scene fully wired via AnkleBreaker MCP bridge (CheckpointTrigger/SafehouseTrigger/Checkpoint Guard/3 LightExposureZones/ShelterZone/2 SurfaceZones + CameraFollow). Act 1 loop verified in playmode via MCP teleports: win path, interrogation-\u003eshove-\u003esiren-\u003eradio convergence, capture/lose (CAPTURED BY CURFEW PATROL), 0 game exceptions. URP 17.6.0 active (Assets/Settings/UniversalRP-LowQuality.asset, Very Low, Gamma, 1280x720) with URP Lit materials (built-in Default-Material renders magenta under URP). First build builds/WW3_Act1.exe (dev, 166MB) via MCP unity_build + windows-il2cpp module (VS Build Tools 2022 present). Headless builds via Assets/Editor/BuildScript.cs (-batchmode -quit -executeMethod BuildScript.Build) - user wants NO Unity editor windows popping up; run automation headless or -WindowStyle Hidden. tools used: /tmp/mcp-batch.js generic MCP batch driver (batch of JSON calls, full output to /tmp/mcp-out). run_checks.py green at 1.0.8.",
+      "type": "working",
+      "namespace": "project",
+      "metadata": {
+        "tags": [
+          "ww3_game",
+          "unity",
+          "mcp",
+          "urp",
+          "build",
+          "act1"
+        ]
+      },
+      "createdAt": "2026-12-03T07:14:12.0516514Z",
+      "accessedAt": "2026-12-03T07:14:12.0516514Z",
+      "accessCount": 0,
+      "ttl": null
+    }
+  ],
+  "savedAt": "2026-12-03T07:14:12.0522059Z",
+  "version": 1
+}

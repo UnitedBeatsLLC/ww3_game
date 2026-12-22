@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "unity-anklebreaker": {
+      "command": "node",
+      "args": [
+        "C:/Users/jakeg/workspace/ww3_game/mcp-servers/unity/AnkleBreaker.unity-mcp-server/src/index.js"
+      ],
+      "description": "Unity editor control for ww3_game (unity-project/): 338 tools for scenes, GameObjects, assets, playmode, menus, scripting (talks to the AnkleBreaker Unity plugin bridge on :7890 when the editor is open)"
+    },
+    "godot-coding-solo": {
+      "command": "node",
+      "args": [
+        "C:/Users/jakeg/workspace/ww3_game/mcp-servers/godot/Coding-Solo.godot-mcp/build/index.js"
+      ],
+      "env": {
+        "GODOT_PATH": "C:/Users/jakeg/workspace/ww3_game/tools/godot/Godot_v4.3-stable_win64_console.exe"
+      },
+      "description": "Godot 4.3 fallback-engine control (godot-test/): run headless, inspect debug output, manage scenes/scripts via the GODOT_PATH editor binary"
+    }
+  }
+}

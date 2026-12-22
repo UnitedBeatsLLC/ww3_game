@@ -20,3 +20,16 @@
    Coding-Solo G1, sam-david R8) as supported, move rest to on-demand clones.
 7. **Language port:** GDScript mirror of `PatrolMover`/`PlayerMove` for Godot
    parity; keep C# canonical for Unity.
+8. **Miller Protocol roguelite runs (aggressive):** make Act 2's three routes
+   order-randomized runs with persistent corruption between attempts — the
+   Underground Police remember how much you bribed last run; the Resistance
+   remembers who you saved first. Turns the three-cure spine into replayable
+   structure without new content.
+9. **Infection mechanic as difficulty dial:** Ethan carries a slow infection
+   tick (from the Alpha's attacks); the Miller family's research slows it.
+   Lets the game scale stakes for experts while story stays fixed.
+10. **Zombie ecosystem:** packs that hunt each other's noise — players can
+   throw bottles to stage zombie-vs-zombie diversions instead of pure stealth.
+11. **Audio-reactive horde:** feed the procedural growl layer from actual
+   player noise radius (already computed) so the soundscape *is* the threat
+   meter — spooky on headphones, zero cost on the potato budget.

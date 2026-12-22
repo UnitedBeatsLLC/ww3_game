@@ -1,5 +1,75 @@
 # HANDOFF — session 2026-11-26 (v1.0.7)
 
+> **Addendum 2026-11-30** — Unity + pi MCP wiring complete:
+> 1. **Unity CLI 1.2.0** installed (winget `Unity.CLI`, MSIX, `unity` on PATH).
+>    The old `unityhub.exe -- --headless` flow is deprecated; use `unity`.
+> 2. **Unity editor 6000.6.7f1 installed per-user, no UAC**: install-path moved
+>    to `C:\Users\jakeg\Unity\Hub\Editor` (`unity install-path --set`), then
+>    `unity install 6000.6.7f1 --yes --accept-eula --no-cm --no-elevate`.
+> 3. **Unity Personal license activated** (`unity auth login` +
+>    `unity license activate --personal --accept-eula`).
+> 4. **Verified end-to-end**: `unity-project/` opens in the editor (load ~55 s),
+>    AnkleBreaker plugin v2.41.4 auto-listens on `:7890`, and
+>    `node scripts/mcp-call.js … unity_list_instances` returns the live editor.
+> 5. **pi MCP config**: project `.pi/mcp.json` registers `unity-anklebreaker`
+>    (80 exposed tools / 338 total) + `godot-coding-solo` (14 tools), both
+>    verified connected via `pi mcp list`. Project trust saved in
+>    `~/.pi/agent/trust.json`. Run `/reload` (or start a new pi session) to
+>    expose the tools to the model. Repo-root `.mcp.json` stays the
+>    Claude/VS Code config; pi reads `.pi/mcp.json`.
+> 6. Backup MCP server builds restored (CoderGamester `Server~`,
+>    jackwrichards `unity-mcp-server`); stray `package-lock.json` files in
+>    submodules cleaned. `python scripts/run_checks.py` exits 0 (needs
+>    `~/.dotnet` on PATH in shells started before the SDK install).
+>
+> **Addendum 2026-12-03 (v1.0.8)** — Act 1 finished to first build:
+> 1. **Scene wiring done via MCP** (62 calls, `unity-project/SCENE_WIRING.md` now
+>    marked complete): CheckpointTrigger + SafehouseTrigger + Checkpoint Guard
+>    (Patrol_01 duplicate w/ gate waypoints) + 3 LightExposureZones +
+>    ShelterZone + 2 SurfaceZones; `checkpointGuard` reference wired.
+> 2. **Loop verified in playmode via MCP teleports**: victory ✓, interrogation
+>    (4.5s deep-shadow grace) → shove → siren → radio convergence ✓, capture
+>    (`CAPTURED BY CURFEW PATROL`) ✓, meters tick ✓. Game code: 0 exceptions.
+> 3. **URP 17.6.0 active** (`Assets/Settings/UniversalRP-LowQuality.asset` +
+>    URP Lit materials in `Assets/Settings/Materials/`; built-in Default-Material
+>    goes magenta under URP — always replace it). `CameraFollow` added (starter
+>    camera was static; 60m traverse ran off-frame).
+> 4. **First build**: `builds/WW3_Act1.exe` (dev, 166 MB) via MCP `unity_build`
+>    after `unity install-modules --editor-version 6000.6.7f1 -m windows-il2cpp`.
+>    Smoke-run OK. `Assets/Editor/BuildScript.cs` enables headless
+>    `-batchmode -quit -executeMethod BuildScript.Build` (no editor window).
+> 5. Operational note: launching the GUI editor pops the project window — use
+>    headless batchmode for builds/automation, or `-WindowStyle Hidden` launches.
+>
+> **Addendum 2026-12-08 (v1.2.0/v1.2.1)** — fiction pivot + pause + zombie look:
+> 1. **THE MILLER PROTOCOL** fiction pivot (story bible `docs/GAME_DESIGN.md`
+>    v0.2): hyper-reactive zombie game. Ethan (playable) & Logan vs the zombie
+>    race; infected Miller family (dad Kyle, mom Agathi) fight with the
+>    Resistance; the **Underground Police** (old-world precinct, bribe/tribute
+>    faction) run the checkpoints. **The three things that save Kyle** (decided
+>    by the AI per the brief): **Blue Serum** (Resistance route), **Z-Core**
+>    (Alpha zombie gland, hunt route), **Black Bag** (police-bribe route) —
+>    the Act 2 structure, one route per faction/loop.
+> 2. **Esc pause** (`PauseMenu.cs` + `PauseMenu.IsPaused` gates at the top of
+>    `PlayerMove.Update`/`SurvivalSystem.Update` — timeScale=0 alone leaks raw
+>    Input). Auto-restores timeScale on destroy so [R] retries never freeze.
+> 3. **Zombie look**: green fog/ambient, dead skybox, moon-green directional,
+>    zombie-green guards + emissive glow-eyes (Mat_ZombieEyes, ±Z faces since
+>    guards never rotate), emissive barrel fire (Mat_BarrelFire — no 2nd real
+>    light, potato budget). Player kept blue with faint emission for readability.
+> 4. **Gotcha**: hidden editor windows stall the playmode loop at frame=1 while
+>    MCP state reads still work — set `runInBackground` (now in PlayerSettings).
+>    Also: `unity_graphics_game_capture` renders the camera feed WITHOUT IMGUI
+>    overlays (use `unity_screenshot_game` for HUD captures, and expect only
+>    ~1 frame while the loop is stalled).
+> 5. `scripts/mcp-batch.js` is now a repo script (generic MCP batch driver);
+>    `scripts/build-player.ps1` wraps the headless build. Screenshot captures
+>    under `Assets/Screenshots/` are runtime junk — gitignored.
+> 6. Git: merged upstream runtime-state policy (never track .hypernexus/
+>    .tormentnexus sessions/caches/logs/dbs; keep agent_memory + sectioned
+>    memory as docs). All remote branches already merged; `backup/` branch
+>    intentionally left as a snapshot. v1.2.0 + v1.2.1 pushed to origin/main.
+
 ## Goal this session
 Autonomous bootstrap: sync the repo, install what the project needs (non-admin
 Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
@@ -150,6 +220,7 @@ Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
 - `git fetch origin` ok: local `main` behind `origin/main` by 14 (v1.0.8 Act1 wiring + URP 17.6 + first Windows build; v1.2.0 Miller Protocol zombie pivot; v1.2.1/v1.2.2 build wrapper + names; v1.3.0 Act 2 scaffold; 5x builder-prompt doc commits). `git add/commit` BLOCKED: `workspace/.git/modules/ww3_game/index.lock` held by another live process (likely sibling fleet loop) — left alone per safety rules, no kill/bulldoze. Fix + doc edits stay on disk uncommitted. No merge (scene/URP/Act2 merge needs editor verification), no push, no deploys.
 - Edge `:9222/json/list` reachable: many tabs, only generic `https://muse.ai/` "Chat — Bobbi" page — no ww3_game project thread, so no CDP crawl driven and no Muse.ai debate posted (advisory only). Dashboard file-verified: v1.0.7 title/badge/footer, no `python3`, single intentional `localhost:7890` bridge tooltip (docs, not a fetch leak). Secrets sweep hit-free.
 - Next holder: lock owner (or Robert/host) — clear/stale-check the git lock, decide fast-forward/merge to `origin/main` (Miller fiction + Act2 + URP), re-run checks + StealthSim, editor playtest (ghost <5min, retry <3s, 30fps Very Low), then commit/push.
+- Follow-up: stale `index.lock` (mtime 12:34 PM, no open handle, no matching PID — verified holderless via handle probe) removed; committed `12089e5` (Test 42 de-flake + TODO/HANDOFF/MEMORY, 4 files +107/-10; local `main` now ahead 1, behind 14). Post-commit checks green (StealthSim 77/77, `run_checks.py` ALL PASSED incl. Unreal R8 OK). Merge attempt (`--no-commit --no-ff origin/main`) blocked by a FRESH lock from live sibling git writers (9 git.exe alive) — aborted with zero state change (no MERGE_HEAD; pre-existing stash `loop29m-filefirst-1.0.7-baseline` left untouched). No push (behind 14 + active sibling writers), no deploys. Merge/push + CDP crawl + Muse.ai debate + editor playtest stay with Robert/host.
 
 ## Cycle 2026-12-21 — /loop UX/art fill-in (shell down, VERSION stays 1.0.7)
 - Verified by file read: TitleScreen Miller fiction single-UI with Continue/New Escape/How to Play/Settings/Credits + 60s loop keys; SettingsMenu Very Low locked + volume + KR toggle + frozen controls table (remap before M5); PlayerMove stance/noise/surface math + boundaries; PatrolMover 70deg/12m vision + suspicion + fog/occlusion/radio; LightExposureZone 1/0.5/0.05 model + sweep/flicker/22m cull; ProceduralAudio 22kHz mono whistle/alert/radio/wind; direction.md art bible palette/light/atlas/scale + 13-model CC0 + 8-concept plan (models/concepts still absent — proposed, not present).

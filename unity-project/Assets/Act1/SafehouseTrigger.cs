@@ -1,13 +1,13 @@
 using UnityEngine;
 
 /// <summary>
-/// Safehouse extraction trigger for Act 1 Chongjin.
+/// Resistance hideout extraction trigger for Act 1 (Outbreak Night).
 /// When the player reaches the safehouse door within interaction distance,
 /// it triggers mission victory via SurvivalSystem.
 /// </summary>
 public class SafehouseTrigger : MonoBehaviour
 {
-    public string safehouseName = "Chongjin Safehouse";
+    public string safehouseName = "Resistance Hideout";
     public float triggerRadius = 3.0f;
     public bool victoryTriggered = false;
 

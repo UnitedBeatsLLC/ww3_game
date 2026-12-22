@@ -121,6 +121,11 @@ public class SurvivalSystem : MonoBehaviour
 
     void Update()
     {
+        // Pause gate (see PauseMenu.cs): stops consumable keys / [R] retry from
+        // firing under the overlay. Timers below are deltaTime-scaled and would
+        // freeze via timeScale anyway — this is purely input hygiene.
+        if (PauseMenu.IsPaused) return;
+
         float dt = Time.deltaTime;
 
         if (!isGameOver && !isGameWon)
@@ -339,7 +344,7 @@ public class SurvivalSystem : MonoBehaviour
                     if (distSq <= (1.8f * 1.8f))
                     {
                         isGameOver = true;
-                        gameOverReason = "CAPTURED BY CURFEW PATROL";
+                        gameOverReason = "TAKEN BY HYPER-REACTIVE ZOMBIES";
                         return;
                     }
                 }
@@ -347,10 +352,10 @@ public class SurvivalSystem : MonoBehaviour
         }
     }
 
-    public void TriggerVictory(string safehouseName = "Border Safehouse")
+    public void TriggerVictory(string safehouseName = "Resistance Hideout")
     {
         isGameWon = true;
-        extractionRoute = hasCutPerimeterFence ? "Wire-Cut Side Alley Shortcut" : "Sector 4 Checkpoint Gate";
+        extractionRoute = hasCutPerimeterFence ? "Wire-Cut Side Alley Shortcut" : "Underground Police Post 4";
         Debug.Log($"[SurvivalSystem] VICTORY! Reached {safehouseName} in {missionTimer:F1}s via {extractionRoute}.");
     }
 
@@ -518,7 +523,7 @@ public class SurvivalSystem : MonoBehaviour
         if (!showDebugHUD) return;
 
         string perfBadge = isLowSpecSafeguardActive ? " [LOW-SPEC MODE]" : "";
-        GUI.Box(new Rect(10, 10, 290, 290), $"Jun-ho Survival Monitor [FPS: {rollingFPS:F0}{perfBadge} | GC: 0 B]");
+        GUI.Box(new Rect(10, 10, 290, 290), $"Ethan — Survival Monitor [FPS: {rollingFPS:F0}{perfBadge} | GC: 0 B]");
 
         GUI.Label(new Rect(20, 32, 235, 18), $"Stamina:  {stamina:F0}%");
         GUI.Label(new Rect(20, 50, 235, 18), $"Hunger:   {hunger:F0}% {(isStarving ? "[STARVING!]" : "")}");
@@ -558,7 +563,7 @@ public class SurvivalSystem : MonoBehaviour
 
         GUI.Label(new Rect(20, 204, 235, 18), $"Papers: {(hasForgedPapers ? "Valid" : "None")} | Cutters: {(hasWireCutters ? $"{wireCutterDurability} Uses" : "None")} | Bottles: {bottleCount}");
         GUI.Label(new Rect(20, 222, 235, 18), "[Q] Whistle | [F] Bottle | [T] Cut Wire Fence | [1] Rice | [2] Med | [3] Tea");
-        GUI.Label(new Rect(20, 240, 235, 18), "[E] Checkpoint Papers | [B] Bribe Guard | [R] Retry");
+        GUI.Label(new Rect(20, 240, 235, 18), "[E] Papers | [B] Bribe Police | [R] Retry | [Esc] Pause");
 
         if (!string.IsNullOrEmpty(activeContextualPrompt))
         {

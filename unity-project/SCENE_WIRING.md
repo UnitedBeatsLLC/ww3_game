@@ -1,5 +1,13 @@
 # Scene Wiring — Act1_Starter.unity completion
 
+> **✅ COMPLETED 2026-12-03 (v1.0.8)** — everything below was wired via the
+> AnkleBreaker MCP bridge and verified by property readback + playmode tests
+> (win / interrogation+alarm / capture paths all confirmed). Also added
+> `CameraFollow` on Main Camera and URP materials. Kept for reference.
+>
+> (Prior file-only hand-wiring pass of 2026-12-21 superseded by the verified
+> in-editor wiring above.)
+
 `unity-project/Assets/Act1_Starter.unity` is a **playable starter**: the Player
 (`PlayerMove` + `SurvivalSystem`) and two patrol guards (`PatrolMover`) are wired,
 the ground/camera/light exist, and the Player now uses the `Player` tag. The
@@ -90,3 +98,11 @@ Create empty GameObjects with a `SurfaceZone` component:
 
 If any system is still missing, `SurvivalSystem`/`PatrolMover` degrade gracefully
 (no crash) — the HUD simply won't show that system's effect.
+
+## Scope notes (file-verified 2026-12-21)
+- Canonical wiring lives in `unity-project/Assets/Act1_Starter.unity` only.
+  `unity-test/Assets/Act1_Starter.unity` stays starter-only as the MCP
+  round-trip testbed; do not mirror SS1-6 there unless the testbed needs it.
+- `TitleScreen.cs` is already Miller Protocol fiction in both projects
+  (`THE MILLER PROTOCOL`, Ethan / Resistance Hideout, guid
+  `a1b2c3d4e5f60718293a4b5c6d7e8f90`); no fiction rework remains.

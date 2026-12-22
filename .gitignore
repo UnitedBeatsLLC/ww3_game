@@ -45,3 +45,12 @@ __pycache__/
 # HyperNexus runtime state (never track)
 .hypernexus/
 **/.hypernexus/
+# TormentNexus runtime state (never track) — agent memory docs stay tracked
+.tormentnexus/imported_sessions/
+.tormentnexus/logs/
+.tormentnexus/audit/
+catalog.db
+tormentnexus.db
+
+# MCP game-view screenshots (runtime captures, never track)
+unity-project/Assets/Screenshots/

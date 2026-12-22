@@ -1,6 +1,16 @@
-# TODO — granular short-term tasks (v1.0.7)
+# TODO — granular short-term tasks (v1.3.0)
 
 ## Verified working (keep green)
+- [x] Act 2 scaffold (v1.3.0): `MillerProtocol` + `ProtocolPickup` + `LoganRadio` + `Act2_Protocol.unity` (3 routes, infection clock, delivery win, fail state) — loop verified via MCP
+- [x] Character names corrected (v1.2.2): Logan & Agathi (agathee)
+- [x] Zombie fiction pivot (v1.2.0): story bible v0.2 — Ethan/Logan, Miller family, Miller Protocol (Blue Serum / Z-Core / Black Bag), Underground Police + Resistance
+- [x] Esc pause menu (v1.2.0): timeScale + IMGUI overlay + `IsPaused` input gate + auto-restore
+- [x] Zombie look pass (v1.2.0): green fog, glow-eyes zombie guards, emissive fire, moonlight, dead sky
+- [x] Headless-editor ops fix (v1.2.0): `runInBackground` for hidden playmode automation
+- [x] Act 1 scene fully wired via AnkleBreaker MCP (v1.0.8): checkpoint/safehouse triggers, 3 light zones, checkpoint guard, shelter, 2 surface zones + `CameraFollow`
+- [x] Act 1 loop verified via MCP playmode teleports (v1.0.8): win, interrogation→shove→alarm→radio, capture/lose
+- [x] URP 17.6.0 activated (`Assets/Settings/UniversalRP-LowQuality.asset`) + URP Lit materials (v1.0.8)
+- [x] First Windows player build `builds/WW3_Act1.exe` + headless `Assets/Editor/BuildScript.cs` (v1.0.8)
 - [x] Act 1 scene: removed duplicate `PatrolMover` on `Patrol_02` + added `Player` tag (v1.0.6)
 - [x] `unity-project/SCENE_WIRING.md` — exact wiring guide for the remaining scene systems (v1.0.6)
 - [x] Godot 4.3 editor installed (portable, `tools/godot/`) + `GODOT_PATH` set + MCP `get_godot_version` verified (v1.0.5)
@@ -109,13 +119,28 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [x] Finish `Act1_Starter.unity` wiring per `unity-project/SCENE_WIRING.md` — file-only done 2026-12-21 in `unity-project/` (CheckpointTrigger + SafehouseTrigger + 3x LightExposureZone + checkpoint guard + ShelterZone + 2x SurfaceZone); live editor playtest still pending
-- [x] Scope decided 2026-12-21: `unity-test/` stays starter-only (MCP round-trip testbed); canonical SS1-6 lives in `unity-project/` only
-- [x] Miller-fiction `TitleScreen.cs` verified in both projects (Ethan / Resistance Hideout) — no rework remains
-- [ ] Install the Unity **editor** (run `scripts\install-unity.ps1` from an elevated PowerShell; needs ~10 GB free)
+- [ ] Act 2 balance: route difficulty curves (Alpha nest timing, police post patrol), infection clock tuning, pickup placement pass
+- [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text (local Miller-fiction `TitleScreen.cs`/`SettingsMenu.cs` scaffold exists untracked in both projects — needs editor compile check + scene attach)
+- [ ] Zombie scream-alert polish: re-tune `PatrolMover` radio convergence as pack-scream fiction
+- [ ] Hand-playtest `builds/WW3_Act1.exe` (now Act 1 + Act 2) on the HD 520: 30fps+, feel, audio
+- [ ] Act 3 outline: The Last Bridge + Alone/Taken/Together endings in `docs/GAME_DESIGN.md`
+- [ ] Confirm Unity editor 6000.6.7f1 present on THIS machine (v1.0.8 install was on another box); else run `scripts\install-unity.ps1` elevated (needs ~10 GB free)
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
-- [ ] Activate URP in `unity-project/` via `unity-project/URP_SETUP.md` (add package → create asset → assign in Graphics/Quality)
-- [ ] Author the MCP-driven URP activation (AnkleBreaker bridge `package_add` + settings write) to script the above
+
+### Done recently (moved up from Next)
+- [x] Act 2 scaffold: three routes + Logan radio + Kyle infection clock + delivery win — shipped v1.3.0
+
+### Done recently (moved up from Next)
+- [x] **Esc pause menu** (GDD controls + M4) — shipped v1.2.0
+- [x] HUD `[Esc] Pause` help line — shipped v1.2.0
+- [x] Zombie visual pass + fiction re-skin — shipped v1.2.0
+- [x] One-command player build wrapper `scripts/build-player.ps1` + reusable `scripts/mcp-batch.js` driver — shipped v1.2.1
+- [x] Unity editor 6000.6.7f1 per-user install + Personal license (v1.0.8)
+- [x] Act 1 loop verified in playmode (win / interrogation+alarm / capture) (v1.0.8)
+- [x] Activate URP in `unity-project/` (v1.0.8, via MCP `package_add` + settings write)
+- [x] First Windows build `builds/WW3_Act1.exe` + headless `BuildScript.cs` (v1.0.8)
+- [x] `Act1_Starter.unity` SS1-6 wiring — file-only pass 2026-12-21, superseded by v1.0.8 in-editor wiring + playmode verification
+- [x] Scope: `unity-test/` stays starter-only (MCP round-trip testbed); canonical SS1-6 lives in `unity-project/` only
 - [x] Godot editor path: installed 4.3 stable + verified `godot-test` scene headless (exit 0); `GODOT_PATH` set (v1.0.5)
 
 ## Hygiene (nondestructive)
@@ -156,5 +181,6 @@
 ## Cycle 2026-12-21 — /loop live pass (shell restored via approval, VERSION stays 1.0.7)
 - [x] De-flaked StealthSim Test 42 perf probe (`prototypes/StealthSim/Program.cs`): 200-step warmup + `GetAllocatedBytesForCurrentThread` + `TotalMilliseconds`; was 76/77 flaky under shared dual-core load, now 6/6 sweeps 77/77 (thresholds unchanged)
 - [x] `python scripts/run_checks.py` green (docs + dashboard v1.0.7/46 tooltips + scene integrity + Godot G1 handshake; Godot engine skip + Unreal R8 timeout are documented non-blocking notes); all 24 submodules initialized; bridge `package-lock.json` mutation reverted
-- [ ] P0: `git add/commit` blocked — index.lock held by another live process (likely a sibling fleet loop); lock left alone per safety rules, fix stays on disk uncommitted; origin fetch confirms local `main` behind `origin/main` by 14 (v1.0.8 wiring+URP+build, v1.2.0 Miller zombie pivot, v1.3.0 Act2 scaffold, builder-prompt docs) — merge/push decision + editor verification stay with Robert/host
+- [x] Committed `12089e5` (Test 42 de-flake + TODO/HANDOFF/MEMORY) after holderless stale-lock removal; post-commit checks green (77/77 + run_checks ALL PASSED); local `main` now ahead 1, behind 14
+- [ ] P0: merge with `origin/main` blocked — fresh index.lock from live sibling git writers at merge time, aborted with zero state change (no MERGE_HEAD; foreign stash `loop29m-filefirst-1.0.7-baseline` untouched); no push, no deploys — merge/push + editor verification stay with Robert/host
 - [ ] P1: no ww3_game Muse.ai thread in Edge `:9222` (generic `https://muse.ai/` tab only) — no debate posted, advisory only; no CDP crawl (static dashboard, no editor/server running); dashboard file-verified (v1.0.7 title/badge/footer, no `python3`, only intentional `localhost:7890` bridge-port tooltip)

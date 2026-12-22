@@ -67,6 +67,11 @@ public class PlayerMove : MonoBehaviour
 
     void Update()
     {
+        // Pause gate (see PauseMenu.cs): timeScale=0 freezes movement but raw
+        // Input polling still fires — stance/whistle/bottle keys would leak
+        // through the pause overlay without this early return.
+        if (PauseMenu.IsPaused) return;
+
         HandleStanceInput();
         HandleDistractionInputs();
 

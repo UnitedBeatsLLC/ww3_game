@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WW3: Escape from North Korea — Unified Command Center (v1.0.7)</title>
+<title>THE MILLER PROTOCOL — Unified Command Center (v1.3.0)</title>
 <style>
   :root {
     --bg-main: #0b0f14;
@@ -292,7 +292,7 @@
 <!-- HEADER & HERO -->
 <header>
   <div class="header-top">
-    <div class="header-badge">AUTONOMOUS CONSOLE v1.0.7</div>
+    <div class="header-badge">AUTONOMOUS CONSOLE v1.3.0</div>
     <div class="header-meta">
       Single Source of Truth: <code>VERSION.md</code> &bull; Platform: Windows 10 x64 / Linux Sandbox
     </div>
@@ -404,8 +404,8 @@
           <button class="copy-btn" onclick="navigator.clipboard.writeText('node scripts/mcp-session.js . node mcp-servers/godot/Coding-Solo.godot-mcp/build/index.js')">Copy</button>
         </div>
         <div class="cmd-box">
-          <code>python3 scripts/run_checks.py</code>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 scripts/run_checks.py')">Copy</button>
+          <code>python scripts/run_checks.py</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('python scripts/run_checks.py')">Copy</button>
         </div>
         <div class="callout">
           <strong>Bridge Status:</strong> TypeScript built in <code>mcp-servers/godot/Coding-Solo.godot-mcp/build/index.js</code>.
@@ -460,9 +460,9 @@
       </div>
       <div>
         <div class="btn-bar">
-          <button class="btn btn-primary" onclick="alert('Run command in terminal:\npython3 scripts/tray_manager.py --status')">&#9658; Query Status</button>
-          <button class="btn btn-danger" onclick="alert('Run command in terminal:\npython3 scripts/tray_manager.py --stop-all')">&#9632; Quit All Servers</button>
-          <button class="btn" onclick="alert('Run command in terminal:\npython3 scripts/tray_manager.py --daemon')">&#9881; Run Tray Daemon</button>
+          <button class="btn btn-primary" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --status')">&#9658; Query Status</button>
+          <button class="btn btn-danger" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --stop-all')">&#9632; Quit All Servers</button>
+          <button class="btn" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --daemon')">&#9881; Run Tray Daemon</button>
         </div>
       </div>
     </div>
@@ -480,16 +480,16 @@
       </div>
       <div>
         <div class="cmd-box">
-          <code>python3 scripts/tray_manager.py --status</code>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 scripts/tray_manager.py --status')">Copy</button>
+          <code>python scripts/tray_manager.py --status</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('python scripts/tray_manager.py --status')">Copy</button>
         </div>
         <div class="cmd-box">
-          <code>python3 scripts/tray_manager.py --stop-all</code>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 scripts/tray_manager.py --stop-all')">Copy</button>
+          <code>python scripts/tray_manager.py --stop-all</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('python scripts/tray_manager.py --stop-all')">Copy</button>
         </div>
         <div class="cmd-box">
-          <code>python3 scripts/tray_manager.py --start unity-anklebreaker</code>
-          <button class="copy-btn" onclick="navigator.clipboard.writeText('python3 scripts/tray_manager.py --start unity-anklebreaker')">Copy</button>
+          <code>python scripts/tray_manager.py --start unity-anklebreaker</code>
+          <button class="copy-btn" onclick="navigator.clipboard.writeText('python scripts/tray_manager.py --start unity-anklebreaker')">Copy</button>
         </div>
         <div class="callout">
           <strong>Tray Features:</strong> Right-click tray menu provides "Quit All Servers" and "Exit Tray Manager". Fallback daemon mode runs seamlessly when GUI libraries are absent.
@@ -499,7 +499,7 @@
   </div>
 </section>
 
-<!-- SECTION 3: MCP AI FLEET (23 SERVERS) -->
+<!-- SECTION 3: MCP AI FLEET (24 SERVERS) -->
 <section id="mcp-fleet" class="section-card">
   <div class="section-header">
     <div class="section-title">
@@ -707,13 +707,13 @@
         <td><dfn title="Universal Python health runner validating doc links, StealthSim simulation, tray manager, and MCP bridges.">scripts/run_checks.py</dfn></td>
         <td>Python 3 (Cross-platform)</td>
         <td>Universal smoke runner: doc links + MCP health checks</td>
-        <td><code>python3 scripts/run_checks.py</code></td>
+        <td><code>python scripts/run_checks.py</code></td>
       </tr>
       <tr>
         <td><dfn title="System tray icon and background server lifecycle manager with CLI arguments.">scripts/tray_manager.py</dfn></td>
         <td>Python 3 (pystray/CLI)</td>
         <td>System tray manager & server lifecycle controller</td>
-        <td><code>python3 scripts/tray_manager.py --status</code></td>
+        <td><code>python scripts/tray_manager.py --status</code></td>
       </tr>
       <tr>
         <td><dfn title="Windows PowerShell smoke runner for MCP servers and link integrity.">scripts/run-all-checks.ps1</dfn></td>
@@ -725,7 +725,7 @@
         <td><dfn title="Persistent stdio session runner with UTF-8 encoding support and JSON inline arguments.">scripts/mcp-run.py</dfn></td>
         <td>Python 3</td>
         <td>Persistent stdio session runner with UTF-8 fix</td>
-        <td><code>python3 scripts/mcp-run.py &lt;cmd&gt; -- &lt;method&gt; &lt;json&gt;</code></td>
+        <td><code>python scripts/mcp-run.py &lt;cmd&gt; -- &lt;method&gt; &lt;json&gt;</code></td>
       </tr>
       <tr>
         <td><dfn title="Harness for executing single Model Context Protocol requests.">scripts/mcp-call.js</dfn></td>
@@ -756,7 +756,7 @@
 <!-- FOOTER -->
 <footer>
   <div>
-    <strong>WW3: Escape from North Korea</strong> &bull; Version <code>1.0.7</code>
+    <strong>THE MILLER PROTOCOL</strong> &bull; Version <code>1.3.0</code>
   </div>
   <div>
     Autonomous Console &bull; Zero external CSS/JS dependencies &bull; Fully Offline Ready

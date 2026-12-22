@@ -34,7 +34,7 @@ public static class ProceduralAudio
 
     /// <summary>
     /// Synthesizes a sharp, harsh guard alert vocalization yell / shout.
-    /// Dispatched when a patrol guard spots Jun-ho and escalates into Alert state.
+    /// Dispatched when a patrol zombie spots Ethan and escalates into Alert state.
     /// </summary>
     public static AudioClip CreateGuardAlertShoutClip(float duration = 0.40f)
     {
