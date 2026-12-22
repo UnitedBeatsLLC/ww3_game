@@ -8,13 +8,15 @@
 > (Prior file-only hand-wiring pass of 2026-12-21 superseded by the verified
 > in-editor wiring above.)
 
-`unity-project/Assets/Act1_Starter.unity` is a **playable starter**: the Player
-(`PlayerMove` + `SurvivalSystem`) and two patrol guards (`PatrolMover`) are wired,
-the ground/camera/light exist, and the Player now uses the `Player` tag. The
-remaining gameplay systems exist as scripts and pass 77/77 StealthSim tests, but
-are **not yet placed in the scene**. This file is the exact, deterministic list
-to finish the vertical slice (either by hand in the editor, or via the
-AnkleBreaker MCP bridge).
+`unity-project/Assets/Act1_Starter.unity` is **wired COMPLETE (v1.0.8)**: Player
+(`PlayerMove` + `SurvivalSystem`) + 2 patrol guards + checkpoint guard (`PatrolMover`),
+`CheckpointTrigger` + `SafehouseTrigger`, 3x `LightExposureZone` (Curfew Searchlight
++ 2 lamps), `ShelterZone` (burn barrel), 2x `SurfaceZone` (glass/grate),
+`CameraFollow`, Player tag. Verified by MCP property readback + playmode
+(win / interrogation+alarm / capture). Sections below are the exact deterministic
+record, kept for reference. Checkpoint/safehouse names below predate the Miller
+Protocol pivot; canonical fiction is Underground Police Post 4 / Resistance
+Hideout per `docs/GAME_DESIGN.md` v0.2.
 
 ## Script GUIDs (from `Assets/Act1/*.cs.meta`)
 

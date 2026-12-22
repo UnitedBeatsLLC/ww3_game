@@ -103,14 +103,15 @@
 - Underground Police posts: papers timed dialogue, tribute (2 rice), sneak (vent/wire-cut);
   Act 2 = the three routes (Blue Serum / Z-Core / Black Bag), Act 3 = The Last
   Bridge with Alone / Together / Taken endings.
-- State (v1.3.0): Act 2 scaffold shipped, loop verified via MCP. Open: route balance, infection-clock tuning, pickup placement, Act 3 outline.
+- State (v1.3.0): Act 2 scaffold shipped, loop verified via MCP. File re-verified 2026-12-22: 20-min clock + fail/delivery r3 + 3x pickup r2.5 + radio + pause gates; scene holds MillerProtocol + LoganRadio + 3x ProtocolPickup + Zombie_Alpha_Nest + Kyle (-27,1,8) linked. Open: live route balance, clock tuning, placement pass, Act 3 outline.
+- Act 3 outline (proposed, file-only, drafted 2026-12-22): river bridge run — hideout siren, 60x12m span, two packs + final tribute post; Alone (run light), Together (carry Kyle, slower, true ending), Taken (clock/capture = mercy retry +1 item). See `docs/GAME_DESIGN.md` Last Bridge beats; no code until Act 2 balance locks.
 
 ## M4 — Presentation
 - Minimal HUD (stamina, suspicion diamonds, item count), pause, lo-fi audio
   (.wav 22kHz mono), Very Low quality preset locked.
 - State: HUD complete (meters + guard suspicion % + item-count buttons + contextual
   prompts); Very Low locked (URP asset, Gamma, 1280x720); lo-fi procedural audio
-  live. Esc pause menu shipped v1.2.0. **Open: hand-playtest on HD 520** (ghost win <5min, retry <3s, 30fps Very Low).
+  live. Esc pause menu shipped v1.2.0. Act 1 Title/CameraFollow/PauseMenu wired file-only 2026-12-22 (search-verified, needs editor playtest). **Open: hand-playtest on HD 520** (ghost win <5min, retry <3s, 30fps Very Low).
 
 ## M5 — Release
 - Itch.io private Windows x64 playtest build; public demo after stability.

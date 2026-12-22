@@ -3,8 +3,8 @@ using UnityEngine;
 /// <summary>
 /// Logan's radio guidance — bottom-center IMGUI toast with a simple fade.
 /// One message at a time by design: the radio is a narrative drip, not a log.
-/// Audio hook deliberately omitted for now (ProceduralAudio voice budget);
-/// the toast + Debug.Log line cover both player and automation.
+/// Radio click respects the ProceduralAudio 8-voice budget (dropped when saturated)
+/// and uses one cached clip so messages stay zero-GC.
 /// </summary>
 public class LoganRadio : MonoBehaviour
 {
@@ -13,6 +13,7 @@ public class LoganRadio : MonoBehaviour
 
     private string message = "";
     private float timer = 0f;
+    static AudioClip cachedClick; // shared synth, not per-message
 
     /// <summary>Queue a new radio line (replaces any visible line).</summary>
     public void ShowMessage(string msg)
@@ -20,6 +21,17 @@ public class LoganRadio : MonoBehaviour
         message = msg;
         timer = displaySeconds;
         Debug.Log("[LoganRadio] " + msg);
+        try
+        {
+            if (cachedClick == null) cachedClick = ProceduralAudio.CreateRadioClickClip();
+            Vector3 at = Camera.main != null ? Camera.main.transform.position : Vector3.zero;
+            ProceduralAudio.PlayClipAtPoint(cachedClick, at, 0.5f * GameSettings.masterVolume);
+        }
+        catch (System.Exception ex)
+        {
+            // Audio must never break narrative/automation (headless playmode has no listener).
+            Debug.LogWarning("[LoganRadio] radio click skipped: " + ex.Message);
+        }
     }
 
     void Update()
@@ -30,6 +42,7 @@ public class LoganRadio : MonoBehaviour
 
     void OnGUI()
     {
+        if (PauseMenu.IsPaused) return; // keep pause panel legible; timer stays frozen in Update
         if (timer <= 0f || string.IsNullOrEmpty(message)) return;
 
         // Fade only the last second; full opacity otherwise.

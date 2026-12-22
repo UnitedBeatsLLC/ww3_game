@@ -11,6 +11,23 @@ public static class GameSettings
     public static float masterVolume = 0.8f;
     public static bool koreanFlavor = true;
 
+    const string VolumeKey = "miller.masterVolume";
+    const string KoreanKey = "miller.koreanFlavor";
+
+    // Persisted via PlayerPrefs so volume/KR survive reloads; missing keys keep defaults.
+    static GameSettings()
+    {
+        masterVolume = PlayerPrefs.GetFloat(VolumeKey, masterVolume);
+        koreanFlavor = PlayerPrefs.GetInt(KoreanKey, koreanFlavor ? 1 : 0) == 1;
+    }
+
+    public static void Save()
+    {
+        PlayerPrefs.SetFloat(VolumeKey, masterVolume);
+        PlayerPrefs.SetInt(KoreanKey, koreanFlavor ? 1 : 0);
+        PlayerPrefs.Save();
+    }
+
     public static readonly Dictionary<string, string> Controls = new Dictionary<string, string>
     {
         { "Move", "WASD / Arrows" },
@@ -53,9 +70,17 @@ public class SettingsMenu : MonoBehaviour
         GameSettings.qualityLockedVeryLow = true;
 
         GUILayout.Label("Volume: " + GameSettings.masterVolume.ToString("0.0"));
-        GameSettings.masterVolume = GUILayout.HorizontalSlider(GameSettings.masterVolume, 0f, 1f);
+        float nextVolume = GUILayout.HorizontalSlider(GameSettings.masterVolume, 0f, 1f);
+        bool nextKorean = GUILayout.Toggle(GameSettings.koreanFlavor, "KR flavor lines");
 
-        GameSettings.koreanFlavor = GUILayout.Toggle(GameSettings.koreanFlavor, "KR flavor lines");
+        // Apply audibly so the slider is truthful; persist only on change to avoid per-frame disk writes.
+        AudioListener.volume = nextVolume;
+        if (!Mathf.Approximately(nextVolume, GameSettings.masterVolume) || nextKorean != GameSettings.koreanFlavor)
+        {
+            GameSettings.masterVolume = nextVolume;
+            GameSettings.koreanFlavor = nextKorean;
+            GameSettings.Save();
+        }
 
         GUILayout.Space(6f);
         GUILayout.Label("CONTROLS (frozen; remap before M5)");

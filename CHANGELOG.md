@@ -2,6 +2,11 @@
 
 All notable changes. Single version source: [VERSION.md](VERSION.md).
 
+## Unreleased — Tier-1 file-only (pending shell checks, no version bump)
+- Tier-1 4-gap fixes (file-only, needs editor compile + playtest): `MillerProtocol` latched fail + delivery warnings; `TitleScreen` same-surface credits + hasSave hint; `SettingsMenu` PlayerPrefs persistence + truthful volume; `LoganRadio` 8-voice-budget click + pause-frozen toast.
+- `scripts/run_checks.py`: `check_scene_integrity` now also covers canonical `unity-project` Act1 (CameraFollow/PauseMenu/TitleScreen) + Act2 (MillerProtocol/LoganRadio, >=3 ProtocolPickup, Kyle ref); live re-run pending.
+- No commit/push/deploys yet (shell `windows_elevated setup_required`; checks could not run).
+
 ## 1.3.0 — 2026-12-08 — Act 2 scaffold: THE MILLER PROTOCOL mission layer
 - **Act 2 playable scaffold** (`Assets/Act2_Protocol.unity` + `Assets/Act2/`):
   - `MillerProtocol.cs` — mission manager: the three things (Blue Serum / Z-Core /

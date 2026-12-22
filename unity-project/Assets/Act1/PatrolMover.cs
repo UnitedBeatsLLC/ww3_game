@@ -1,9 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// Guard AI state machine: Patrolling, Investigating, Suspicious, or Alert.
+/// Zombie pack AI state machine: Patrolling, Investigating, Suspicious, or Alert.
 /// Integrates vision cone checking, acoustic hearing (footsteps & whistle), stance modifiers from PlayerMove,
 /// search investigation, and suspicion escalation.
+/// Fiction: hyper-reactive scream-summon — a scream pulls the pack (mechanism: instant allied alert).
 /// </summary>
 public class PatrolMover : MonoBehaviour
 {
@@ -42,6 +43,7 @@ public class PatrolMover : MonoBehaviour
     public float searchWaitTime = 4.0f;
     [Tooltip("Acoustic transmission factor through solid walls and concrete obstacles (0.35 = 65% dampening).")]
     public float wallSoundOcclusionFactor = 0.35f;
+    [Tooltip("Pack-scream summon radius (fiction: scream pulls the pack; mechanism: instant allied alert).")]
     public float radioBroadcastRadius = 25.0f;
     public float tacticalFlankOffset = 0f; // Lateral fanning offset for pincer convergence
     public int investigationStage = 0; // 0 = primary origin, 1 = secondary probe point
@@ -457,7 +459,7 @@ public class PatrolMover : MonoBehaviour
         if (alertBroadcastCooldown > 0f) return;
         alertBroadcastCooldown = 3.0f;
 
-        // Play radio chirp audio
+        // Scream-summon: scream pulls the pack (audio: short alert chirp as scream stand-in)
         try
         {
             AudioClip click = ProceduralAudio.CreateRadioClickClip();
@@ -515,7 +517,7 @@ public class PatrolMover : MonoBehaviour
 
     public void ReceiveRadioAlert(Vector3 targetLocation)
     {
-        // When receiving a radio / vocal shout from an allied guard, investigate the disturbance
+        // When receiving a pack scream-summon from an allied zombie, investigate the disturbance
         lastKnownPlayerPos = targetLocation;
         suspicionMeter = Mathf.Max(suspicionMeter, 0.60f);
 
@@ -524,7 +526,7 @@ public class PatrolMover : MonoBehaviour
             currentState = GuardState.Suspicious;
             investigationStage = 0;
             searchTimer = searchWaitTime;
-            Debug.Log($"[PatrolMover] {gameObject.name} received radio alert! Converging on {targetLocation}");
+            Debug.Log($"[PatrolMover] {gameObject.name} heard scream-summon! Converging on {targetLocation}");
         }
     }
 

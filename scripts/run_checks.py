@@ -50,6 +50,12 @@ def check_doc_links():
     "unity-test/Assets/Act1/SafehouseTrigger.cs",
     "unity-test/Assets/Act1/ProceduralAudio.cs",
     "unity-test/Assets/Act1/SurfaceZone.cs",
+        'unity-project/Assets/Act2/MillerProtocol.cs',
+        'unity-project/Assets/Act2/ProtocolPickup.cs',
+        'unity-project/Assets/Act2/LoganRadio.cs',
+        'unity-project/Assets/Act2_Protocol.unity',
+        'unity-project/Assets/Act1/TitleScreen.cs',
+        'unity-project/Assets/Act1/SettingsMenu.cs',
     ]
     missing = []
     for rel_path in required_files:
@@ -163,8 +169,36 @@ def check_scene_integrity():
             print(f"  [FAIL] {component} is missing from Act1_Starter.unity")
             ok = False
 
+    # Canonical Tier-1 scenes (file-only parity wiring; editor playtest still required).
+    proj_act1 = REPO_ROOT / "unity-project" / "Assets" / "Act1_Starter.unity"
+    proj_act2 = REPO_ROOT / "unity-project" / "Assets" / "Act2_Protocol.unity"
+    if not proj_act1.exists():
+        print("  [FAIL] Missing unity-project/Assets/Act1_Starter.unity")
+        ok = False
+    else:
+        pact1 = proj_act1.read_text(encoding="utf-8")
+        for component in ("Assembly-CSharp::CameraFollow", "Assembly-CSharp::PauseMenu", "Assembly-CSharp::TitleScreen"):
+            if component not in pact1:
+                print(f"  [FAIL] {component} is missing from unity-project Act1_Starter.unity")
+                ok = False
+    if not proj_act2.exists():
+        print("  [FAIL] Missing unity-project/Assets/Act2_Protocol.unity")
+        ok = False
+    else:
+        pact2 = proj_act2.read_text(encoding="utf-8")
+        for component in ("Assembly-CSharp::MillerProtocol", "Assembly-CSharp::LoganRadio"):
+            if component not in pact2:
+                print(f"  [FAIL] {component} is missing from unity-project Act2_Protocol.unity")
+                ok = False
+        if pact2.count("Assembly-CSharp::ProtocolPickup") < 3:
+            print("  [FAIL] Expected >= 3 ProtocolPickup components in Act2_Protocol.unity")
+            ok = False
+        if "Kyle" not in pact2:
+            print("  [FAIL] Kyle delivery reference is missing from Act2_Protocol.unity")
+            ok = False
+
     if ok:
-        print(f"  [OK] Scene integrity verified (Player tag, {patrol_count} patrols, player systems present).")
+        print(f"  [OK] Scene integrity verified (Player tag, {patrol_count} patrols, player systems present; Tier-1 canonical scenes present).")
     return ok
 
 def check_godot_engine():

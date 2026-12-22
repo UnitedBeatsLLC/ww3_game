@@ -67,14 +67,20 @@ each route is a replayable stealth chapter with its own fail state.
   Win = knock twice. Lose = scream-alert + the horde takes you.
 - **Act 2 — The Miller Protocol:** the three routes (Serum / Z-Core / Black
   Bag), Logan radio support, Kyle's condition as the global clock.
-- **Act 3 — The Last Bridge:** the horde converges on the hideout; get Kyle
-  across the river bridge. Endings: **Alone** (Ethan runs light) / **Together**
-  (carry Kyle — slower, the true ending) / **Taken** (the horde wins).
+- **Act 3 — The Last Bridge (GDD beats, proposed, no code):** the horde converges on the hideout; get Kyle across the river bridge. Endings: **Alone** / **Together** / **Taken** (see beats below).
+
+## Act 3 — Last Bridge beats (proposed, GDD only)
+- Beat 1 — siren: hideout compromised, Logan calls the bridge run; Kyle must move now.
+- Beat 2 — bridge run: linear 60x12m span, two zombie packs converging on scream-alerts, one police post demanding final tribute.
+- Escort/carry legibility: Together = carry Kyle (slower, louder, cannot crouch-sprint); HUD shows carry state + stamina drain; Alone = run light (fast, quiet).
+- Triggers: Alone (reach far side without Kyle, fastest); Together (deliver Kyle across, true ending); Taken (clock expires or capture = mercy retry with +1 item carryover).
+- Mercy-retry carryover: each Taken run grants one extra starting item next attempt; no code until Act 2 balance locks.
 
 ## Core systems (MVP)
 - Player: crouch/sprint/prone, stamina, noise emit, hide in shadow/dumpster/fog.
 - Zombie AI: patrol packs, suspicion meter (0-100), investigate → chase →
-  search → reset; **scream-alert** pulls nearby packs (hyper-reactive).
+  search → reset; **scream-alert** pulls nearby packs (hyper-reactive;
+  `PatrolMover` 25m summon, ±4.5m flank, 3s cooldown, suspicion floor 60%).
   Whistle lure re-directs them.
 - Light model: `exposure = inSpotlight ? 1 : inLampRadius ? 0.5 : inShadow ? 0.05`.
   Detection rate scales with exposure + distance + stance.

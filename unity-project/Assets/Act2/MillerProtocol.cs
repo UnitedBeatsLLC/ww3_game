@@ -36,6 +36,8 @@ public class MillerProtocol : MonoBehaviour
     private SurvivalSystem survival;
     private LoganRadio radio;
     private bool completed = false;
+    private bool failed = false;
+    private string failReason = "";
     private bool warnedMissingKyle = false;
 
     void Awake()
@@ -69,7 +71,10 @@ public class MillerProtocol : MonoBehaviour
 
     void Update()
     {
-        if (completed) return;
+        if (completed || failed) return;
+        // Re-acquire after scene attach order changes; missing refs are a wiring bug, not a silent skip.
+        if (survival == null) survival = FindFirstObjectByType<SurvivalSystem>();
+        if (radio == null) radio = FindFirstObjectByType<LoganRadio>();
         if (survival != null && (survival.isGameOver || survival.isGameWon)) return;
         if (PauseMenu.IsPaused) return;
 
@@ -139,15 +144,22 @@ public class MillerProtocol : MonoBehaviour
         Debug.Log("[MillerProtocol] THE MILLER PROTOCOL COMPLETE — Kyle stabilized.");
         if (radio != null) radio.ShowMessage("Logan: \"The vitals are holding... you did it, Ethan. You actually did it.\"");
         if (survival != null) survival.TriggerVictory("Kyle's Hideout");
+        else Debug.LogWarning("[MillerProtocol] Victory with no SurvivalSystem; HUD/record not updated.");
     }
 
     private void Fail(string reason)
     {
+        // Latched: one visible fail even when SurvivalSystem is missing (miswired scene still reads as failed).
+        failed = true;
+        failReason = reason;
+        infectionClock = 0f;
         if (survival != null)
         {
             survival.isGameOver = true;
             survival.gameOverReason = reason;
         }
+        else Debug.LogWarning("[MillerProtocol] " + reason + " (no SurvivalSystem to record it).");
+        if (radio != null) radio.ShowMessage("Logan: \"" + reason + "\"");
         Debug.Log("[MillerProtocol] " + reason);
     }
 
@@ -170,9 +182,11 @@ public class MillerProtocol : MonoBehaviour
         GUI.Label(new Rect(box.x + 12, box.y + 80, w - 24, 18),
             ItemLine(hasBlackBag, "Black Bag (Police)"));
 
-        string prompt = HasAllThree()
-            ? "DELIVER TO KYLE!"
-            : $"{CountRemaining()} item(s) left — then reach Kyle.";
+        string prompt = failed
+            ? failReason
+            : HasAllThree()
+                ? "DELIVER TO KYLE!"
+                : $"{CountRemaining()} item(s) left — then reach Kyle.";
         GUI.Label(new Rect(box.x + 12, box.y + 102, w - 24, 18), prompt);
     }
 

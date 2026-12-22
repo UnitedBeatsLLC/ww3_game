@@ -12,6 +12,7 @@ public class TitleScreen : MonoBehaviour
     [Header("Title Flow")]
     public bool showTitle = true;
     public bool showHowTo = false;
+    public bool showCredits = false;
     public bool hasSave = false;
 
     [Header("Target Scene")]
@@ -24,7 +25,7 @@ public class TitleScreen : MonoBehaviour
 
     void Update()
     {
-        if (showTitle && !showHowTo && Input.anyKeyDown)
+        if (showTitle && !showHowTo && !showCredits && Input.anyKeyDown)
         {
             // First keypress dismisses the press-any-key beat, menu stays.
             showHowTo = false;
@@ -39,7 +40,7 @@ public class TitleScreen : MonoBehaviour
         }
 
         float w = 420f;
-        float h = showHowTo ? 430f : 300f;
+        float h = (showHowTo || showCredits) ? 430f : 300f;
         GUILayout.BeginArea(new Rect((Screen.width - w) / 2f, (Screen.height - h) / 2f, w, h), GUI.skin.box);
         GUILayout.Label("THE MILLER PROTOCOL");
         GUILayout.Label("Outbreak Night — 72 hours. Seen is how the horde learns. Retry < 3s [R].");
@@ -61,6 +62,20 @@ public class TitleScreen : MonoBehaviour
                 showHowTo = false;
             }
         }
+        else if (showCredits)
+        {
+            // Same single surface, credits as a section (not a hidden mode).
+            GUILayout.Label("CREDITS");
+            GUILayout.Label("THE MILLER PROTOCOL — a family story at the end of the world.");
+            GUILayout.Label("Design + fiction: Miller Protocol v0.2 (Ethan, Logan, Kyle, Agathi).");
+            GUILayout.Label("Systems: stealth/survival SIM-parity, zero-GC low-spec budget.");
+            GUILayout.Label("Audio: procedural lo-fi 22kHz mono, 8-voice cap.");
+            GUILayout.Label("Built in Unity 6 URP Very Low for HD 520.");
+            if (GUILayout.Button("BACK [Esc]"))
+            {
+                showCredits = false;
+            }
+        }
         else
         {
             GUI.enabled = hasSave;
@@ -69,6 +84,7 @@ public class TitleScreen : MonoBehaviour
                 BeginRun();
             }
             GUI.enabled = true;
+            if (!hasSave) GUILayout.Label("No save yet — NEW ESCAPE starts the run.");
             if (GUILayout.Button("NEW ESCAPE"))
             {
                 BeginRun();
@@ -83,7 +99,7 @@ public class TitleScreen : MonoBehaviour
             }
             if (GUILayout.Button("CREDITS"))
             {
-                showHowTo = false;
+                showCredits = true;
             }
             GUILayout.Label("Press any key. Keyboard first; remap before M5.");
         }
@@ -95,6 +111,7 @@ public class TitleScreen : MonoBehaviour
     {
         showTitle = false;
         showHowTo = false;
+        showCredits = false;
         SceneManager.LoadScene(act1SceneName);
     }
 }
