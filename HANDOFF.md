@@ -227,3 +227,21 @@ Windows laptop), verify the pure-C# prototype end-to-end, and turn the empty
 - Re-attempted clock/run_checks/StealthSim via shell: still `windows_elevated setup_required`, never started; Edge `:9222` fetch still needs approval in headless run. No commit/push (checks could not pass), no deploys, no Edge/Muse.ai crawl or debate.
 - Secrets hygiene: regex sweep hit-free across 290 searched files; full-tree `.env` proof still unknown (search caps). Prior origin-ahead-14 / index.lock claims carried as reported.
 - Next holder: Robert/host — restore shell + fetch approval, run checks/StealthSim, resolve git lock, fast-forward decision, editor playtest ghost <5min / retry <3s / 30fps Very Low, then commit/push.
+
+## Cycle 2026-12-22 — file-only governance sync (shell down, VERSION 1.3.0)
+- Synced VERSION 1.3.0 across VISION.md/ROADMAP.md/MEMORY.md/DEPLOY.md (was 1.2.0/1.0.7/1.0.7/1.0.8 drift). TODO header already 1.3.0. Preserved Act 1 SS1-6 + Act 2 scaffold verified work; no code changed.
+- Gap extraction: ROADMAP M3 now notes Act 2 scaffold shipped + open balance/tuning/Act 3; M4 now notes Esc pause shipped v1.2.0 + open HD 520 hand-playtest. TODO Next gains governance-gaps item (triple-sync, Miller re-direction, CC0 vendor + concepts absent, dashboard version match).
+- Verified by file read only: VISION/MEMORY/ROADMAP/TODO/DEPLOY/CHANGELOG/GAME_DESIGN v0.2/direction.md notice consistent on Miller fiction; `.gitignore` compliant; no secrets values found in files read.
+- No shell/Edge/Muse.ai this pass (sandbox `windows_elevated setup_required`; fetch needs approval). No checks, no commit/push, no deploys. Blocker stays with Robert/host.
+
+## Cycle 2026-12-22 — file-only Act 2 hardening (shell down, VERSION stays 1.3.0, uncommitted)
+- Hardened `unity-project/Assets/Act2/MillerProtocol.cs`: duplicate-Instance guard in Awake, Start + Update warnings when `kyleLocation`/delivery is unconfigured instead of silent no-win, clock default 30f → 20f to match CHANGELOG 1.3.0.
+- Hardened `unity-project/Assets/Act2/ProtocolPickup.cs`: re-acquire Player by tag when the cached reference is null instead of permanently skipping pickup.
+- TODO updated: clock gap marked canonical-20-min; robustness item checked as code-done pending editor compile + playtest. No shell, checks, commit/push, or deploys (ladder: checks must pass first).
+
+## Cycle 2026-12-22 — /loop live pass (shell restored, VERSION 1.3.0)
+- Shell works with `require_escalated`. `git fetch origin` ok: `main` in sync with `origin/main` (merge `b591cee` already carries 1.3.0). Submodules clean (`foreach status` empty, no `mcp-servers` mods); `--init --recursive --depth 1` exit 0.
+- Verified live: StealthSim 77/77 PASS; `python scripts/run_checks.py` ALL PASSED (dashboard v1.3.0/46 tooltips, docs + scene integrity + Godot G1 handshake; Godot engine skip + Unreal R8 timeout are documented non-blocking notes). Tray `--status` STOPPED, 0 procs.
+- Staged: governance version sync (VISION/ROADMAP/MEMORY/DEPLOY 1.3.0) + HANDOFF/TODO entries, Act 2 hardening (`MillerProtocol` 20-min clock + duplicate-Instance guard + delivery warnings; `ProtocolPickup` Player re-acquire), new Miller-fiction `TitleScreen.cs`/`SettingsMenu.cs` (+`.meta`) in both `unity-project/` and `unity-test/` (single UI, Very Low locked; needs editor compile + scene attach). Fleet `*.STAGING.md`, `direction.md`, `stages/`, `research/`, `assets/`, `attic/`, `playtest.md`, `report.md` left untracked (loop artifacts / staging-only, not deliverables).
+- Blockers carried: Unity editor 6000.6.7f1 absent on THIS machine (no `Unity.exe`, no `unity` CLI) + `tools/godot` absent + `GODOT_PATH` unset — editor playtest (ghost <5min, retry <3s, 30fps Very Low) and Godot engine run stay with an editor host. Edge `:9222/json/list` reachable: generic `https://muse.ai/` tab only, no ww3_game thread — no debate posted (advisory only). BUILDER-PROMPT slot still carries the old always-show wording vs the Dec 18 FINAL one-UI ruling — noted, not edited (canonical prompt needs Robert).
+- No deploys (no 2-model unanimous pass by design this pass). No secrets values found.

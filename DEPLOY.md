@@ -1,6 +1,6 @@
 # DEPLOY — setup and run (Windows 10, low-spec laptop)
 
-**Version:** 1.0.8 (see [VERSION.md](VERSION.md)).
+**Version:** 1.3.0 (see [VERSION.md](VERSION.md)).
 
 ## Prereqs (current machine state, 2026-11-26)
 

@@ -29,7 +29,13 @@ public class ProtocolPickup : MonoBehaviour
     void Update()
     {
         if (PauseMenu.IsPaused) return;
-        if (MillerProtocol.Instance == null || player == null) return;
+        if (MillerProtocol.Instance == null) return;
+        if (player == null)
+        {
+            var p = GameObject.FindWithTag("Player");
+            if (p == null) return;
+            player = p.transform;
+        }
         // No post-mortem looting: keep run state consistent for the HUD.
         if (survival != null && (survival.isGameOver || survival.isGameWon)) return;
 

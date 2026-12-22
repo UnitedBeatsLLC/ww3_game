@@ -1,6 +1,6 @@
 # VISION — THE MILLER PROTOCOL (hyper-reactive zombie survival)
 
-**Version:** 1.2.0 (see [VERSION.md](VERSION.md)) — pre-production, Unity-first.
+**Version:** 1.3.0 (see [VERSION.md](VERSION.md)) — pre-production, Unity-first.
 
 ## Ultimate goal
 Ship a complete low-spec stealth-survival game about **winning the fight for

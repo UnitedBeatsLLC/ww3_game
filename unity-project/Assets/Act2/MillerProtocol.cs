@@ -26,7 +26,7 @@ public class MillerProtocol : MonoBehaviour
     public bool hasBlackBag = false;
 
     [Header("Kyle's Infection Clock")]
-    public float kyleInfectionMinutes = 30f;
+    public float kyleInfectionMinutes = 20f;
     public float infectionClock = 0f;   // seconds remaining
 
     [Header("Delivery")]
@@ -36,9 +36,16 @@ public class MillerProtocol : MonoBehaviour
     private SurvivalSystem survival;
     private LoganRadio radio;
     private bool completed = false;
+    private bool warnedMissingKyle = false;
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning("[MillerProtocol] Duplicate manager destroyed; keeping first Instance.");
+            Destroy(this);
+            return;
+        }
         Instance = this;
     }
 
@@ -47,6 +54,11 @@ public class MillerProtocol : MonoBehaviour
         infectionClock = kyleInfectionMinutes * 60f;
         survival = FindFirstObjectByType<SurvivalSystem>();
         radio = FindFirstObjectByType<LoganRadio>();
+
+        if (kyleLocation == null)
+        {
+            Debug.LogWarning("[MillerProtocol] kyleLocation is not assigned; delivery cannot complete until it is set.");
+        }
 
         if (radio != null)
         {
@@ -71,8 +83,17 @@ public class MillerProtocol : MonoBehaviour
         }
 
         // Delivery: standing at Kyle's hideout with all three wins the act.
-        if (HasAllThree() && kyleLocation != null && survival != null)
+        if (HasAllThree())
         {
+            if (kyleLocation == null || survival == null)
+            {
+                if (!warnedMissingKyle)
+                {
+                    warnedMissingKyle = true;
+                    Debug.LogWarning("[MillerProtocol] All three items held but delivery is unconfigured (kyleLocation/survival missing).");
+                }
+                return;
+            }
             Vector3 player = survival.transform.position;
             if ((kyleLocation.position - player).sqrMagnitude <= deliveryRadius * deliveryRadius)
             {

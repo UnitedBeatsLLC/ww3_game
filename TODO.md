@@ -119,13 +119,16 @@
 - [x] Unreal R-T1–R-T2 graceful no-engine failure (sam-david R8)
 
 ## Next, highest value first
-- [ ] Act 2 balance: route difficulty curves (Alpha nest timing, police post patrol), infection clock tuning, pickup placement pass
-- [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text (local Miller-fiction `TitleScreen.cs`/`SettingsMenu.cs` scaffold exists untracked in both projects — needs editor compile check + scene attach)
+- [ ] Act 2 balance: route difficulty curves (Alpha nest timing, police post patrol), infection clock tuning (canonical 20 min per CHANGELOG 1.3.0; code aligned 2026-12-22 — tune pickup placement + difficulty next), pickup placement pass
+- [ ] Title screen / menu scene with THE MILLER PROTOCOL branding + story intro text (`TitleScreen.cs`/`SettingsMenu.cs` Miller fiction tracked in both projects per file search — needs editor compile check + scene attach; prior "untracked" wording was stale)
 - [ ] Zombie scream-alert polish: re-tune `PatrolMover` radio convergence as pack-scream fiction
 - [ ] Hand-playtest `builds/WW3_Act1.exe` (now Act 1 + Act 2) on the HD 520: 30fps+, feel, audio
 - [ ] Act 3 outline: The Last Bridge + Alone/Taken/Together endings in `docs/GAME_DESIGN.md`
 - [ ] Confirm Unity editor 6000.6.7f1 present on THIS machine (v1.0.8 install was on another box); else run `scripts\install-unity.ps1` elevated (needs ~10 GB free)
 - [ ] Open `unity-project/` in the editor and confirm `Act1_Starter.unity` plays at 30fps+ Very Low
+- [ ] Governance gaps (file-verified 2026-12-22): VERSION 1.3.0 triple-sync across docs/dashboard (VISION/ROADMAP/MEMORY/DEPLOY synced this pass); `direction.md`/stages still pre-pivot stale fiction — needs Miller re-direction; 13-model CC0 vendor + 8 concepts proposed, not present; dashboard version string must match VERSION.md per `run_checks.py`
+- [x] Act 2 robustness (file-only 2026-12-22): `MillerProtocol` warns on missing `kyleLocation`/delivery config + duplicate-Instance guard; `ProtocolPickup` re-acquires Player; clock aligned to canonical 20 min — needs editor compile + playtest
+- [ ] Checks/docs drift (file-only 2026-12-22): `SCENE_WIRING.md` intro says systems "not yet placed" under a COMPLETED v1.0.8 header; `run_checks.py` covers `unity-test/` Act1 scripts but not canonical `unity-project/` Act2 files — extend checks
 
 ### Done recently (moved up from Next)
 - [x] Act 2 scaffold: three routes + Logan radio + Kyle infection clock + delivery win — shipped v1.3.0

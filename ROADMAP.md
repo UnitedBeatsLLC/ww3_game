@@ -1,6 +1,6 @@
 # ROADMAP — major structural milestones
 
-**Version:** 1.0.7 (see [VERSION.md](VERSION.md)).
+**Version:** 1.3.0 (see [VERSION.md](VERSION.md)).
 
 ## M1 — Vertical slice: Act 1 Outbreak Night (Milestone Completed & Production Verified v1.0.8)
 - 1 street 60x20m, night + fog + searchlight, 2 patrols + 1 checkpoint guard.
@@ -103,13 +103,14 @@
 - Underground Police posts: papers timed dialogue, tribute (2 rice), sneak (vent/wire-cut);
   Act 2 = the three routes (Blue Serum / Z-Core / Black Bag), Act 3 = The Last
   Bridge with Alone / Together / Taken endings.
+- State (v1.3.0): Act 2 scaffold shipped, loop verified via MCP. Open: route balance, infection-clock tuning, pickup placement, Act 3 outline.
 
 ## M4 — Presentation
 - Minimal HUD (stamina, suspicion diamonds, item count), pause, lo-fi audio
   (.wav 22kHz mono), Very Low quality preset locked.
 - State: HUD complete (meters + guard suspicion % + item-count buttons + contextual
   prompts); Very Low locked (URP asset, Gamma, 1280x720); lo-fi procedural audio
-  live. **Open: Esc pause menu** (only missing GDD control), hand-playtest on HD 520.
+  live. Esc pause menu shipped v1.2.0. **Open: hand-playtest on HD 520** (ghost win <5min, retry <3s, 30fps Very Low).
 
 ## M5 — Release
 - Itch.io private Windows x64 playtest build; public demo after stability.
