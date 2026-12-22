@@ -303,3 +303,7 @@
 ## Cycle 2026-12-22 — /loop live pass close-out (checks green, pushed c931ddb, VERSION 1.3.0)
 - [x] Live: run_checks ALL PASSED + StealthSim 77/77 (x2); committed + pushed c931ddb (16 tracked files, v1.3.0 message); HANDOFF synced here
 - [ ] P0 host: Edge `:9222` crawl + Muse.ai sweep denied headless approval (no tabs touched); Unity 6000.6.7f1 absent so no editor playtest or live Act 2 tuning; no deploys without 2-model pass
+
+## Cycle 2026-12-22 — /loop E2E leg attempt (VERSION 1.3.0)
+- [x] Unity resolution file-verified: 6000.6.7f1 absent all documented paths, no CLI; C: 150.4 GB free (disk OK, elevation is the blocker); HANDOFF synced, no code changed
+- [ ] P0 host: Edge `:9222` retry auto-review-refused (do-not-reroute directive) — no crawl, Muse.ai sweep, or console/network/backend triage; editor playtest + Act 2 tuning need elevated Unity host; no deploys without 2-model pass
