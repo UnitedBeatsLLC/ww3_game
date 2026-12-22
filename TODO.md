@@ -299,3 +299,7 @@
 - [x] Tier-1 re-verified: MillerProtocol 20-min + duplicate guard + warnings; ProtocolPickup re-acquire; LoganRadio toast + pause gate; TitleScreen single-UI + hasSave; SettingsMenu Very-Low lock + PlayerPrefs; run_checks covers 6 canonical files; HANDOFF synced
 - [x] Secrets sweep hit-free in root docs; .gitignore compliant; no secret values copied
 - [ ] P0 host: Edge `:9222` fetch network-denied + shell never started — no route crawl, Muse.ai sweep, console/network triage, checks, builds, commit/push, or deploys; restore shell + fetch, run checks + StealthSim, editor playtest, then commit/push
+
+## Cycle 2026-12-22 — /loop live pass close-out (checks green, pushed c931ddb, VERSION 1.3.0)
+- [x] Live: run_checks ALL PASSED + StealthSim 77/77 (x2); committed + pushed c931ddb (16 tracked files, v1.3.0 message); HANDOFF synced here
+- [ ] P0 host: Edge `:9222` crawl + Muse.ai sweep denied headless approval (no tabs touched); Unity 6000.6.7f1 absent so no editor playtest or live Act 2 tuning; no deploys without 2-model pass
