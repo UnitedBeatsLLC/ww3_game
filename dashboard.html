@@ -297,7 +297,7 @@
       Single Source of Truth: <code>VERSION.md</code> &bull; Platform: Windows 10 x64 / Linux Sandbox
     </div>
   </div>
-  <h1>WW3: Escape from North Korea — Unified Command Center</h1>
+  <h1>THE MILLER PROTOCOL — Unified Command Center</h1>
   <p class="tagline">
     Consolidated single-page management console. Categorized strictly by high value:
     <strong>1. Playable Runners</strong> &rarr;
@@ -460,9 +460,16 @@
       </div>
       <div>
         <div class="btn-bar">
-          <button class="btn btn-primary" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --status')">&#9658; Query Status</button>
-          <button class="btn btn-danger" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --stop-all')">&#9632; Quit All Servers</button>
-          <button class="btn" onclick="alert('Run command in terminal:\npython scripts/tray_manager.py --daemon')">&#9881; Run Tray Daemon</button>
+          <button class="btn btn-primary" onclick="trayCmd('python scripts/tray_manager.py --status')">&#9658; Query Status</button>
+          <button class="btn btn-danger" onclick="trayCmd('python scripts/tray_manager.py --stop-all')">&#9632; Quit All Servers</button>
+          <button class="btn" onclick="trayCmd('python scripts/tray_manager.py --daemon')">&#9881; Run Tray Daemon</button>
+          <p id="tray-cmd-out" style="color:var(--text-secondary); font-size:0.85rem; margin-top:0.5rem;">Run command in terminal: <code id="tray-cmd-text">python scripts/tray_manager.py --status</code></p>
+          <script>
+          function trayCmd(cmd) {
+            document.getElementById('tray-cmd-text').textContent = cmd;
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(cmd); }
+          }
+          </script>
         </div>
       </div>
     </div>
