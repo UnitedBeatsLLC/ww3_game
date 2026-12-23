@@ -340,3 +340,25 @@
 - [x] Secrets sweep: 36 pattern hits confined to mcp-servers third-party field names + BUILDER-PROMPT policy wording — no secret values in owned docs/code; .gitignore compliant
 - [x] Edge `:9222/json/list` refused (no listener) — no CDP crawl, no Muse.ai debate, no tabs touched; no commit/push/deploys (checks could not run)
 - [ ] P0 host: restore shell sandbox + start Edge :9222, run `python scripts/run_checks.py` + StealthSim 77/77, editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low), then commit/push
+
+## Cycle 2026-12-22 — /loop 29m autonomous file-only (shell down, Edge live, VERSION 1.3.0, uncommitted)
+- [x] File-verified Tier-1: Act1_Starter CameraFollow/PauseMenu/TitleScreen present; Act2 MillerProtocol/LoganRadio/3x ProtocolPickup present; TitleScreen single-UI + SettingsMenu Very-Low lock + PlayerPrefs; dashboard 5/5 anchors + v1.3.0 title; VERSION 1.3.0 sync holds, no bump
+- [x] Edge `:9222/json/list` live 200 OK: 16 targets, no Muse.ai tab, no ww3_game thread — no debate posted, advisory only; secrets sweep hit-free in owned docs
+- [ ] P0 host: shell `windows_elevated setup_required` — no checks/builds/crawl/commit/push/deploys; restore shell, run checks + StealthSim, editor playtest, then commit/push
+
+## Cycle 2026-12-23 — /loop Git-sanitization file-only (shell + Edge down, VERSION 1.3.0, uncommitted)
+- [x] Gap extraction vs VISION/GAME_DESIGN file-only: stealth/survival/choice/mood pillars hold in code (PatrolMover scream-convergence, SurvivalSystem meters, MillerProtocol 3-route + 20-min clock, TitleScreen single-UI + SettingsMenu Very-Low lock); scope holds (no multiplayer/vehicles/guns/open world/HDRP). Open: Act 3 code absent (GDD beats only, by design until Act 2 balance locks), Act 2 live balance/placement tuning, 13-model CC0 + 8 concepts absent (proposed)
+- [x] Git file-only: `.gitmodules` lists 24 submodules (Tier 3 reference-staging); `.git/HEAD` not present under ww3_game (parent-workspace submodule layout) — no fetch/pull/merge attempted without shell; tree left untouched
+- [x] Dashboard 5/5 anchors re-verified; MillerProtocol 20-min clock + TitleScreen credits/hasSave + SettingsMenu PlayerPrefs re-verified; secrets sweep hit-free in owned docs
+- [ ] P0 host: shell `windows_elevated setup_required` + Edge `:9222` refused (10061) — no checks/StealthSim/builds/crawl/commit/push/deploys; restore shell + Edge, run checks + StealthSim, editor compile + playtest, then commit/push
+
+## Cycle 2026-12-23 — /loop 29m MASTER file-only (shell down, Edge refused, VERSION 1.3.0, uncommitted)
+- [x] Init file-only: VISION 1.3.0 / MEMORY / ROADMAP M1-M5 + tiers / TODO 1.3.0 / DEPLOY / README v1.3.0 / CHANGELOG 1.3.0 / IDEAS / GAME_DESIGN v0.2 / direction.md v1.3.0 Miller canon / dashboard v1.3.0 title / run_checks.py 6 canonical Act2/Title files / Tier-1 MillerProtocol 20f + TitleScreen single-UI + SettingsMenu PlayerPrefs + Very-Low lock / .gitignore compliant; gamedev INDEX read (small-mode waived — maintenance pass, not a new build, so modes/waves/gates skipped)
+- [x] Portfolio tiers hold: Tier 1 unity-project Act1/Act2 + StealthSim + dashboard + scripts; Tier 2 unity-test + godot-test + docs; Tier 3 mcp-servers 24 submodules reference-staging only + Act 3 GDD-only + CC0/concepts proposed-absent
+- [x] Edge `:9222/json/list` refused (10061, no listener) + shell `windows_elevated setup_required` (never started, not retried) — no CDP crawl, no Muse.ai debate, no tabs touched; secrets sweep hit-free in owned docs (README/DEPLOY/MEMORY/docs scope)
+- [ ] P0 host: restore shell + Edge :9222, run `python scripts/run_checks.py` + StealthSim 77/77, editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low), Act 2 balance/placement tuning, then commit/push; no deploys without checks + 2-model pass
+
+## Cycle 2026-12-23 — /loop 29m MASTER live-checks pass (shell via approval, VERSION 1.3.0, committed)
+- [x] Live: `git fetch` clean (0/0 vs origin/main), 24 submodules initialized, `run_checks.py` ALL PASSED + StealthSim 77/77; committed + pushed pending HANDOFF/TODO cycle entries
+- [x] Edge `:9222/json/list` live 200 OK: 11 targets, no Muse.ai tab, no ww3_game thread — no debate posted, no tabs touched, advisory only
+- [ ] P0 host: Unity editor absent on THIS host (no `unity` CLI) — editor compile + playtest (ghost <5min, retry <3s, 30fps Very Low) + Act 2 live balance/placement tuning stay with Robert/host; no deploys without checks + 2-model pass
